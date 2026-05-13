@@ -1,0 +1,600 @@
+[
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What does the nautical term 'knot' measure?",
+    "options": [
+      "Distance travelled",
+      "Speed through water",
+      "Depth below keel",
+      "Wind force"
+    ],
+    "correct": 1,
+    "explanation": "1 knot = 1 nautical mile per hour. It measures speed, not distance.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "If Variation is 5\u00b0 West and your Magnetic course is 090\u00b0M, what is the True course?",
+    "options": [
+      "085\u00b0T",
+      "090\u00b0T",
+      "095\u00b0T",
+      "080\u00b0T"
+    ],
+    "correct": 2,
+    "explanation": "West is Best (add). 090\u00b0M + 5\u00b0W = 095\u00b0T.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What is 1 nautical mile in kilometres?",
+    "options": [
+      "1.609 km",
+      "1.852 km",
+      "2.000 km",
+      "1.500 km"
+    ],
+    "correct": 1,
+    "explanation": "1 nautical mile = 1.852 km exactly (1 minute of latitude).",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What does 'Dead Reckoning' (DR) NOT account for?",
+    "options": [
+      "Course steered",
+      "Speed through water",
+      "Wind and current effects",
+      "Time elapsed"
+    ],
+    "correct": 2,
+    "explanation": "Dead Reckoning only uses course and distance. It does NOT include wind/current \u2014 that's Estimated Position (EP).",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What is the standard datum used for GPS and modern charts?",
+    "options": [
+      "OSGB36",
+      "WGS84",
+      "ED50",
+      "NAD27"
+    ],
+    "correct": 1,
+    "explanation": "WGS84 (World Geodetic System 1984) is the global standard for GPS.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "If you sail at 6 knots for 45 minutes, how far do you travel?",
+    "options": [
+      "3.0 nm",
+      "4.5 nm",
+      "6.0 nm",
+      "2.5 nm"
+    ],
+    "correct": 1,
+    "explanation": "Distance = Speed \u00d7 Time = 6 \u00d7 (45/60) = 6 \u00d7 0.75 = 4.5 nautical miles.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What is CPA in navigation?",
+    "options": [
+      "Course Per Alteration",
+      "Closest Point of Approach",
+      "Compass Point Azimuth",
+      "Critical Position Alert"
+    ],
+    "correct": 1,
+    "explanation": "CPA = Closest Point of Approach, used with AIS to assess collision risk.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Navegaci\u00f3n",
+    "question": "What is the mnemonic for applying magnetic variation?",
+    "options": [
+      "East is Most, West is Least",
+      "West is Best, East is Least",
+      "Add for East, Subtract for West",
+      "Red is Dead, Green is Mean"
+    ],
+    "correct": 1,
+    "explanation": "West is Best (add), East is Least (subtract). Apply variation to Magnetic to get True.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "COLREGs",
+    "question": "Two power-driven vessels are crossing. Who gives way?",
+    "options": [
+      "The vessel on the left",
+      "The vessel with the other on its starboard side",
+      "The larger vessel",
+      "The faster vessel"
+    ],
+    "correct": 1,
+    "explanation": "If you see another vessel on your starboard side, YOU are the give-way vessel.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "COLREGs",
+    "question": "What does a vessel showing 3 all-round red lights in a vertical line indicate?",
+    "options": [
+      "Not under command",
+      "Restricted in ability to manoeuvre",
+      "Constrained by draft",
+      "Fishing vessel"
+    ],
+    "correct": 1,
+    "explanation": "3 all-round red lights = Restricted in Ability to Manoeuvre (RAM).",
+    "difficulty": "hard"
+  },
+  {
+    "category": "COLREGs",
+    "question": "A sailing vessel overtaking a power-driven vessel must:",
+    "options": [
+      "Maintain course and speed",
+      "Keep out of the way",
+      "Sound 1 short blast",
+      "Show a red flag"
+    ],
+    "correct": 1,
+    "explanation": "The overtaking vessel ALWAYS keeps out of the way, regardless of whether it is sailing or power-driven.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "COLREGs",
+    "question": "In a head-on situation between two power vessels, both should alter course to:",
+    "options": [
+      "Port",
+      "Starboard",
+      "Maintain course",
+      "Stop engines"
+    ],
+    "correct": 1,
+    "explanation": "Both vessels alter course to starboard so they pass port-to-port.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "COLREGs",
+    "question": "What does 5 or more short blasts on the horn mean?",
+    "options": [
+      "I am reversing",
+      "I am turning to port",
+      "I do not understand your intentions",
+      "I am in distress"
+    ],
+    "correct": 2,
+    "explanation": "5+ short blasts = doubt signal \u2014 'I don't understand what you're doing!'",
+    "difficulty": "medium"
+  },
+  {
+    "category": "COLREGs",
+    "question": "A vessel at anchor during the day must display:",
+    "options": [
+      "Two cones apex together",
+      "One black ball in the forepart",
+      "A red flag",
+      "Nothing"
+    ],
+    "correct": 1,
+    "explanation": "A vessel at anchor displays one black ball where it can best be seen.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "COLREGs",
+    "question": "What lights does a vessel under 7 metres show at night if anchored in a narrow channel?",
+    "options": [
+      "No lights needed",
+      "All-round white light",
+      "Red over green",
+      "Sidelights only"
+    ],
+    "correct": 1,
+    "explanation": "Small vessels in narrow channels must show an all-round white light if possible.",
+    "difficulty": "hard"
+  },
+  {
+    "category": "COLREGs",
+    "question": "In restricted visibility, a power-driven vessel making way sounds:",
+    "options": [
+      "Two prolonged blasts every 2 min",
+      "One prolonged blast every 2 min",
+      "One short blast every 1 min",
+      "Three blasts every 2 min"
+    ],
+    "correct": 1,
+    "explanation": "Power-driven vessel making way in restricted visibility: 1 prolonged blast every \u22642 minutes.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Balizaje",
+    "question": "In IALA Region A (Mediterranean), what colour is a starboard hand mark?",
+    "options": [
+      "Green",
+      "Red",
+      "Yellow",
+      "Black"
+    ],
+    "correct": 1,
+    "explanation": "Region A (Europe): Starboard = Red, Port = Green. (Opposite of Region B USA!)",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Balizaje",
+    "question": "What topmark does a North cardinal mark have?",
+    "options": [
+      "Two cones pointing up",
+      "Two cones pointing down",
+      "Two cones base to base",
+      "Two cones point to point"
+    ],
+    "correct": 0,
+    "explanation": "North cardinal: both cones point UP (\u25b2\u25b2). Safe water is to the North of the mark.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Balizaje",
+    "question": "An isolated danger mark is coloured:",
+    "options": [
+      "Yellow",
+      "Red and white vertical stripes",
+      "Black with red horizontal bands",
+      "Red over green"
+    ],
+    "correct": 2,
+    "explanation": "Isolated danger marks are black with one or more red horizontal bands. Topmark: two black spheres.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Balizaje",
+    "question": "What light rhythm does a safe water mark show?",
+    "options": [
+      "Flashing red",
+      "Quick flashing white",
+      "Isophase white or Occulting white or Long flash white",
+      "Fixed green"
+    ],
+    "correct": 2,
+    "explanation": "Safe water marks show isophase, occulting, one long flash every 10s, or Morse 'A'.",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Balizaje",
+    "question": "An East cardinal mark has which colour pattern?",
+    "options": [
+      "Black over yellow over black",
+      "Yellow over black over yellow",
+      "Black over yellow",
+      "Yellow over black"
+    ],
+    "correct": 0,
+    "explanation": "East cardinal: Black-Yellow-Black (top-middle-bottom). Safe water is to the East.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Balizaje",
+    "question": "What shape is a starboard hand mark in IALA Region A?",
+    "options": [
+      "Can (cylindrical)",
+      "Conical",
+      "Spherical",
+      "Pillar"
+    ],
+    "correct": 1,
+    "explanation": "Starboard marks in Region A are conical (or spar/pillar). Port marks are can-shaped.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Meteorolog\u00eda",
+    "question": "What is Beaufort Force 8?",
+    "options": [
+      "Strong breeze",
+      "Near gale",
+      "Gale",
+      "Strong gale"
+    ],
+    "correct": 2,
+    "explanation": "Force 8 = Gale (34-40 knots). Small craft should stay in harbour!",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Meteorolog\u00eda",
+    "question": "A rapidly falling barometer indicates:",
+    "options": [
+      "Improving weather",
+      "Approaching storm/bad weather",
+      "No change",
+      "Rising tide"
+    ],
+    "correct": 1,
+    "explanation": "Fast drop in pressure = approaching depression/storm. Take precautions.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Meteorolog\u00eda",
+    "question": "What is the Tramuntana?",
+    "options": [
+      "A warm southern wind",
+      "A strong cold northerly wind in the Balearics",
+      "A type of storm",
+      "A tidal current"
+    ],
+    "correct": 1,
+    "explanation": "Tramuntana: strong, gusty northerly wind affecting Port de Pollen\u00e7a and north Mallorca.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Meteorolog\u00eda",
+    "question": "Cumulonimbus clouds indicate:",
+    "options": [
+      "Clear skies ahead",
+      "Imminent thunderstorm",
+      "Steady rain",
+      "Fog"
+    ],
+    "correct": 1,
+    "explanation": "Cumulonimbus = thunderstorm clouds. Expect heavy rain, lightning, and squalls.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Meteorolog\u00eda",
+    "question": "What does a halo around the sun suggest?",
+    "options": [
+      "Sunny weather continues",
+      "Rain within 24-48 hours",
+      "Storm is over",
+      "Temperature rising"
+    ],
+    "correct": 1,
+    "explanation": "A solar halo (cirrostratus clouds) often indicates rain within 24-48 hours.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Seguridad",
+    "question": "In a Man Overboard situation, what is the FIRST thing to do?",
+    "options": [
+      "Call Mayday on VHF",
+      "Shout MAN OVERBOARD and point at the person",
+      "Start the engine",
+      "Throw the anchor"
+    ],
+    "correct": 1,
+    "explanation": "First: shout and point to keep eyes on the casualty. Then press MOB on GPS and manoeuvre.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Seguridad",
+    "question": "What type of fire extinguisher is used for electrical fires?",
+    "options": [
+      "Water",
+      "Foam",
+      "CO2 or Dry Powder",
+      "Wet Chemical"
+    ],
+    "correct": 2,
+    "explanation": "CO2 or Dry Powder for electrical fires. Water conducts electricity \u2014 dangerous!",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Seguridad",
+    "question": "What is the international VHF distress channel?",
+    "options": [
+      "Channel 09",
+      "Channel 12",
+      "Channel 16",
+      "Channel 70"
+    ],
+    "correct": 2,
+    "explanation": "Channel 16 (156.8 MHz) is the international distress, safety and calling frequency.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Seguridad",
+    "question": "What does an EPIRB do?",
+    "options": [
+      "Sends your position to satellites",
+      "Makes a loud noise",
+      "Inflates the life raft",
+      "Pumps water out"
+    ],
+    "correct": 0,
+    "explanation": "EPIRB (Emergency Position Indicating Radio Beacon) transmits your position to search and rescue satellites.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Seguridad",
+    "question": "What is hypothermia?",
+    "options": [
+      "Overheating of the body",
+      "Dangerously low body temperature",
+      "Sunstroke",
+      "Dehydration"
+    ],
+    "correct": 1,
+    "explanation": "Hypothermia = body temperature below 35\u00b0C. Common in cold water survivors. Treat by warming gradually.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Seguridad",
+    "question": "When abandoning ship, you should:",
+    "options": [
+      "Jump in immediately",
+      "Stay with the vessel if possible",
+      "Swim to shore",
+      "Remove your lifejacket"
+    ],
+    "correct": 1,
+    "explanation": "A floating boat is much easier for rescuers to spot than a person in the water. Stay with the vessel if possible.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "What word ends each VHF transmission to indicate it's the other station's turn?",
+    "options": [
+      "FINISH",
+      "OUT",
+      "OVER",
+      "DONE"
+    ],
+    "correct": 2,
+    "explanation": "OVER = I've finished speaking and expect a reply. OUT = conversation finished, no reply expected.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "What does 'Say Again' mean in marine radio communication?",
+    "options": [
+      "Repeat your message",
+      "I agree",
+      "Go ahead",
+      "Switch channel"
+    ],
+    "correct": 0,
+    "explanation": "'Say Again' = please repeat your last message for clarity.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "How do you say the number '9' in marine VHF phonetics?",
+    "options": [
+      "Nine",
+      "Nine-er",
+      "Niner",
+      "Ninety"
+    ],
+    "correct": 2,
+    "explanation": "In marine VHF: 9 = 'Niner' (to distinguish from 'five' over static).",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "What is the correct order of distress messages?",
+    "options": [
+      "PAN-PAN, Mayday, S\u00e9curit\u00e9",
+      "Mayday, position, nature of distress, assistance required",
+      "S\u00e9curit\u00e9, your ship name, warning",
+      "OVER, your ship name, message"
+    ],
+    "correct": 1,
+    "explanation": "MAYDAY \u00d73 \u2192 Ship name \u00d73 \u2192 Position \u2192 Nature of distress \u2192 Assistance required \u2192 POB \u2192 Other info",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "How would you spell 'POLLN\u00c7A' using the phonetic alphabet?",
+    "options": [
+      "Papa Oscar Lima Lima Quebec Alfa",
+      "Papa Oscar London Lima Quebec Alpha",
+      "Peter Oscar Lima Lima Quebec Alfa",
+      "Papa Oscar Lima Lima Quebec Alpha"
+    ],
+    "correct": 0,
+    "explanation": "P-Papa, O-Oscar, L-Lima, L-Lima, \u00c7-Q (closest: Quebec), A-Alfa",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "What does 'Loud and Clear' mean?",
+    "options": [
+      "You are shouting",
+      "Your signal is strong and understandable",
+      "The channel is busy",
+      "You need to change channel"
+    ],
+    "correct": 1,
+    "explanation": "'Loud and Clear' = your signal is received perfectly.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Fraseolog\u00eda VHF",
+    "question": "When should you use Channel 16?",
+    "options": [
+      "For all conversations",
+      "Only for distress, safety, and initial contact",
+      "For weather only",
+      "For ordering food from port"
+    ],
+    "correct": 1,
+    "explanation": "Ch 16 is for Mayday/Pan-Pan/S\u00e9curit\u00e9 and initial contact only. Move to working channel for routine talk.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Avanzado",
+    "question": "What does 'IALA' stand for?",
+    "options": [
+      "International Association of Lighthouse Authorities",
+      "International Association of Law and Aviation",
+      "Intercontinental Agency for Light and Anchor",
+      "Independent Association of Light Arrays"
+    ],
+    "correct": 0,
+    "explanation": "IALA = International Association of Marine Aids to Navigation and Lighthouse Authorities.",
+    "difficulty": "hard"
+  },
+  {
+    "category": "Avanzada",
+    "question": "The Mediterranean typically has tidal ranges of:",
+    "options": [
+      "6-14 metres",
+      "0.3-0.5 metres",
+      "2-3 metres",
+      "No tides at all"
+    ],
+    "correct": 1,
+    "explanation": "Mediterranean tides are very small (0.3-0.5m). Wind effects are much more significant.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Avanzado",
+    "question": "What is the purpose of a 'leading line' or 'transit' in pilotage?",
+    "options": [
+      "To measure wind speed",
+      "To provide an accurate line of position",
+      "To communicate with harbour",
+      "To calculate tidal height"
+    ],
+    "correct": 1,
+    "explanation": "A transit (two marks aligned) gives a very accurate position line \u2014 used for safe channel navigation.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Avanzado",
+    "question": "What does 'Stand-on vessel' mean?",
+    "options": [
+      "You must stop your engine",
+      "You must maintain course and speed",
+      "You must alter course immediately",
+      "You must anchor"
+    ],
+    "correct": 1,
+    "explanation": "Stand-on vessel means you keep your course and speed while the other vessel gives way. BUT you must act if collision seems imminent.",
+    "difficulty": "medium"
+  },
+  {
+    "category": "Avanzado",
+    "question": "When mooring in the Mediterranean, the most common style is:",
+    "options": [
+      "Med mooring / Stern-to",
+      "Bow to the dock",
+      "Anchoring far out",
+      "Single-point mooring"
+    ],
+    "correct": 0,
+    "explanation": "Mediterranean style = stern-to (popa al muelle), using a kedge anchor or lines ashore.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "Avanzado",
+    "question": "What is the colour sequence of a West cardinal mark?",
+    "options": [
+      "Yellow-Black-Yellow",
+      "Black-Yellow-Black",
+      "Black-Red-Black",
+      "Red-White-Red"
+    ],
+    "correct": 0,
+    "explanation": "West cardinal: Yellow-Black-Yellow (top-middle-bottom). Topmark: two cones point-to-point (\u25bc\u25b2).",
+    "difficulty": "hard"
+  }
+]

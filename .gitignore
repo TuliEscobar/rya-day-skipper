@@ -1,0 +1,15 @@
+# Audio - too large for git
+*.mp3
+
+# Large generated files
+Day_Skipper_Study_Guide.pptx
+*.b64
+
+# Build artifacts
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Temporary
+app_part1.html

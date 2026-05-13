@@ -1,0 +1,359 @@
+[
+  {
+    "id": 3,
+    "title": "COLREGs Essentials",
+    "subtitle": "Rules to avoid collisions at sea",
+    "icon": "\u2696\ufe0f",
+    "color": "#ff9800",
+    "sections": [
+      {
+        "title": "\ud83d\udea6 The Hierarchy of Vessels",
+        "content": "From highest priority (least responsibility to give way) to lowest:\n\n**1. Not Under Command (NUC)** \u2014 Cannot manoeuvre. Shows RED-RED lights.\n\n**2. Restricted in Ability to Manoeuvre (RAM)** \u2014 Working on cables, dredging etc. Shows RED-WHITE-RED.\n\n**3. Constrained by Draft** \u2014 Only navigates in deep channels. Shows RED-WHITE-RED-RED.\n\n**4. Vessels Fishing** \u2014 Active fishing with gear restricting manoeuvrability. RED-WHITE or GREEN-WHITE.\n\n**5. Sailing Vessels** \u2014 Under sail only (no motor running).\n\n**6. Power-Driven Vessel** \u2014 Any boat using an engine.\n\n\u26a0\ufe0f **Overtaking Rule:** The vessel OVERTAKING another ALWAYS gives way, regardless of type. This OVERRIDES the hierarchy."
+      },
+      {
+        "title": "\u26f4\ufe0f Standard Crossing Rules (Power vs Power)",
+        "content": "**Head-On:** Both alter course to STARBOARD. Pass PORT-to-PORT.\n\n**Crossing:** If other vessel is on your STARBOARD \u2192 YOU GIVE WAY. If on your PORT \u2192 YOU STAND ON.\n\n**Give-way vessel:** Should cross BEHIND the stand-on vessel.\n\n**Narrow Channels:** Keep to STARBOARD (right) side. Don't impede vessels using the channel.\n\n**Overtaking:** The vessel from behind (more than 22.5\u00b0 abaft beam) ALWAYS gives way.\n\n**Mnemonic:** \"If you see RED (port side), go AHEAD (priority). If you see GREEN (starboard), be seen and give way.\""
+      },
+      {
+        "title": "\ud83d\udd26 Navigation Lights at Night",
+        "content": "**Power vessel:** Masthead (white) + Sidelights (red/green) + Stern (white).\n\n**Sailing vessel:** Sidelights (red/green) + Stern (white). NO masthead light (key difference!)\n\n**Vessel at anchor:** All-round white light. Day signal: ONE BLACK BALL.\n\n**NUC:** Two all-round RED lights vertically. Day: TWO BLACK BALLS.\n\n**RAM:** RED-WHITE-RED vertically. Day: BALL-DIAMOND-BALL.\n\n\u26a0\ufe0f White light only at night = someone coming toward you or going away. Check movement!"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Two power vessels head-on. Both should:",
+        "options": [
+          "One gives way",
+          "Both turn port",
+          "Both alter to starboard",
+          "Both stop"
+        ],
+        "correct": 2,
+        "explanation": "Head-on: BOTH alter to starboard, pass port-to-port.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "You see a vessel on your starboard side. Who gives way?",
+        "options": [
+          "They do",
+          "You do",
+          "Both stop",
+          "The larger vessel"
+        ],
+        "correct": 1,
+        "explanation": "Vessel on your starboard = YOU give way.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Two vertical RED lights at night mean:",
+        "options": [
+          "Fishing",
+          "Not under command",
+          "Restricted ability",
+          "At anchor"
+        ],
+        "correct": 1,
+        "explanation": "2 red lights vertically = Not Under Command.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Vessel at anchor day signal?",
+        "options": [
+          "Two black balls",
+          "One black ball",
+          "Red flag",
+          "Nothing"
+        ],
+        "correct": 1,
+        "explanation": "One black ball in the forepart.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "5 short blasts mean:",
+        "options": [
+          "Turning port",
+          "Reversing",
+          "Don't understand your intentions",
+          "Distress"
+        ],
+        "correct": 2,
+        "explanation": "5+ short = doubt signal 'What are you doing?!'",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Sailing vessel night lights differ from power vessel by:",
+        "options": [
+          "Shows masthead light",
+          "Does NOT show masthead light",
+          "Shows only white",
+          "Shows yellow"
+        ],
+        "correct": 1,
+        "explanation": "Sail vessel shows sidelights+stern, NO masthead light.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In narrow channel, keep to:",
+        "options": [
+          "Port",
+          "Starboard",
+          "Centre",
+          "Either"
+        ],
+        "correct": 1,
+        "explanation": "Always keep starboard (right) in narrow channels.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Sailing vessel overtaking power vessel. Who gives way?",
+        "options": [
+          "Power vessel",
+          "Sailing vessel (overtaking)",
+          "Neither",
+          "Smaller vessel"
+        ],
+        "correct": 1,
+        "explanation": "Overtaking vessel ALWAYS gives way, regardless of type.",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Beacons & Buoyage",
+    "subtitle": "IALA Region A (Mediterranean)",
+    "icon": "\ud83d\udd34",
+    "color": "#e91e63",
+    "sections": [
+      {
+        "title": "\ud83c\udf0d IALA Region A Overview",
+        "content": "**Mallorca = Region A** (Europe, Africa, Asia, Australia)\n\n**Mnemonic: 'RED RIGHT RETURNING'** \u2014 Keep RED marks to your RIGHT when entering harbour.\n\n5 types of marks:\n1. **Lateral** \u2014 Channel boundaries (red/green)\n2. **Cardinal** \u2014 Danger marks using compass directions (black/yellow)\n3. **Isolated Danger** \u2014 Specific hazard (black with red band)\n4. **Safe Water** \u2014 Safe all around (red/white stripes)\n5. **Special** \u2014 Yellow marks (cables, pipelines, farms)"
+      },
+      {
+        "title": "\ud83d\udd34\ud83d\udfe2 Lateral Marks (Region A)",
+        "content": "**Starboard Hand** (channel on RIGHT):\n- RED, CONICAL shape, RED light, EVEN numbers (2,4,6...)\n\n**Port Hand** (channel on LEFT):\n- GREEN, CAN shape, GREEN light, ODD numbers (1,3,5...)\n\n\u26a0\ufe0f When LEAVING harbour, RED marks are on your LEFT!\n\n**Preferred Channel Mark:** Red/green striped.\n- RED top = preferred channel to STARBOARD\n- GREEN top = preferred channel to PORT"
+      },
+      {
+        "title": "\u26ab\ud83d\udfe1 Cardinal Marks",
+        "content": "**North** \u2014 Safe water to NORTH. Cones UP (\u25b2\u25b2). Light: continuous quick flash.\n\n**East** \u2014 Safe water to EAST. Cones point-to-point (\u25bc\u25b2). 3 flashes.\n\n**South** \u2014 Safe water to SOUTH. Cones DOWN (\u25bc\u25bc). 6+long flashes.\n\n**West** \u2014 Safe water to WEST. Cones base-to-base (\u25b2\u25bc). 9 flashes.\n\n**Memory tips:**\n- NORTH cones = UP (like on a map)\n- EAST = 3 flashes (East has 4... just remember 3)\n- WEST = 9 flashes\n- Think of a clock: N(0), E(3), S(6), W(9)!"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "In Region A, starboard hand mark colour?",
+        "options": [
+          "Green",
+          "Red",
+          "Yellow",
+          "Black"
+        ],
+        "correct": 1,
+        "explanation": "Region A: Starboard=Red, Port=Green.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "North cardinal topmark?",
+        "options": [
+          "Two cones up",
+          "Two cones down",
+          "Base to base",
+          "Point to point"
+        ],
+        "correct": 0,
+        "explanation": "North = both cones point UP (\u25b2\u25b2)",
+        "difficulty": "medium"
+      },
+      {
+        "question": "East cardinal flashes how many times?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "Continuous"
+        ],
+        "correct": 0,
+        "explanation": "East = 3 flashes. Think of a clock: N(0), E(3), S(6), W(9)!",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Starboard hand mark shape in Region A?",
+        "options": [
+          "Can",
+          "Conical",
+          "Sphere",
+          "Pillar"
+        ],
+        "correct": 1,
+        "explanation": "Starboard = conical shape in Region A.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Preferred channel with red top means:",
+        "options": [
+          "Go to port",
+          "Go to starboard",
+          "Danger ahead",
+          "Safe water"
+        ],
+        "correct": 1,
+        "explanation": "Red top = preferred channel to STARBOARD. Go to starboard side.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Yellow buoy indicates:",
+        "options": [
+          "Port mark",
+          "Special mark (cable/pipeline)",
+          "Safe water",
+          "Cardinal"
+        ],
+        "correct": 1,
+        "explanation": "Yellow = Special Mark (cables, pipelines, marine farms).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "South cardinal colour pattern?",
+        "options": [
+          "Black/Yellow/Black",
+          "Yellow/Black/Yellow",
+          "All black",
+          "All yellow"
+        ],
+        "correct": 1,
+        "explanation": "South = Yellow black Yellow top-mid-bottom.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Isolated danger mark topmark?",
+        "options": [
+          "One cone up",
+          "Two black spheres vertically",
+          "Two cones down",
+          "Single sphere"
+        ],
+        "correct": 1,
+        "explanation": "Two black spheres vertically marks an isolated danger.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Weather & Tides",
+    "subtitle": "Mediterranean environment",
+    "icon": "\ud83c\udf2a\ufe0f",
+    "color": "#00bcd4",
+    "sections": [
+      {
+        "title": "\ud83d\udca8 Beaufort Scale",
+        "content": "**0-1 (0-3 kt):** Calm. Mirror sea.\n**2-3 (4-10 kt):** Light. Good sailing.\n**4 (11-16 kt):** Moderate. Whitecaps.\n**5 (17-21 kt):** Fresh. Large waves. Challenging.\n**6 (22-27 kt):** Strong. Difficult for small boats.\n**7 (28-33 kt):** Near gale. Sea heaps up.\n\u26a0\ufe0f **8+ (34+ kt):** GALE. Small craft stay in harbour!\n\nEstimating: Force 4 = branches move. Force 6 = umbrella hard. Force 7 = hard to walk."
+      },
+      {
+        "title": "\ud83c\udf21\ufe0f Reading a Barometer",
+        "content": "Normal: ~1013 hPa.\n\nRISING = improving weather.\nFALLING = deteriorating weather.\nFast fall (>3 hPa/hr) = STORM COMING!\nSlow fall (1-2 hPa/hr) = change in 12-24h.\n\n\u26a0\ufe0f In Med: sudden temp drop + falling barom = thunderstorm. Check daily at same time \u2014 trend matters more than value."
+      },
+      {
+        "title": "\u26f5 Mallorca Local Winds",
+        "content": "**Tramuntana (N/NW)** \u2014 The BIG one for Port de Pollen\u00e7a! Channelled through mountains. Force 8-10+. Cold, steady, gusty. Lasts 1-3 days. DO NOT leave harbour! Short steep waves.\n\n**Llevant (E)** \u2014 Warm, humid, rain. Autumn.\n**Migjorn (S)** \u2014 Warm. Summer.\n**Ponent (W)** \u2014 Afternoon sea breeze, localised. Good for sailing.\n**Sea Breeze:** Afternoon wind from sea as land heats up. Predictable. Dies at sunset.\n\n\u26a0\ufe0f Golden Rule: Always check forecast BEFORE departure. Med wind changes faster than expected!"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Small craft must stay in harbour at force:",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8+"
+        ],
+        "correct": 3,
+        "explanation": "Force 8 (Gale, 34-40kt) = small craft stay in harbour.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Rapidly falling barometer means:",
+        "options": [
+          "Improving",
+          "Storm approaching",
+          "No change",
+          "Rising tide"
+        ],
+        "correct": 1,
+        "explanation": "Fast drop (>3 hPa/hr) = storm approaching!",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the Tramuntana?",
+        "options": [
+          "A boat",
+          "Strong cold northerly wind in Balearics",
+          "A current",
+          "A buoy"
+        ],
+        "correct": 1,
+        "explanation": "Tramuntana = strong, gusty N/NW wind channelled through the Serra de Tramuntana mountains.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Fresh breeze is force:",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "9"
+        ],
+        "correct": 1,
+        "explanation": "Force 5 = Fresh Breeze (17-21 kt).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Cumulonimbus clouds indicate:",
+        "options": [
+          "Clear skies",
+          "Imminent thunderstorm",
+          "Steady rain",
+          "Fog"
+        ],
+        "correct": 1,
+        "explanation": "Cumulonimbus = thunderstorm with rain, lightning, squalls.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Med water level changes are driven more by:",
+        "options": [
+          "Moon phases",
+          "Wind effects",
+          "Temperature",
+          "River flow"
+        ],
+        "correct": 1,
+        "explanation": "Med tides are tiny (0.3-0.5m). Wind has much bigger effect on water level.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Normal barometric pressure:",
+        "options": [
+          "500 hPa",
+          "850 hPa",
+          "1013 hPa",
+          "1200 hPa"
+        ],
+        "correct": 2,
+        "explanation": "Normal = ~1013 hPa. Rising=good, Falling=bad.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What creates a sea breeze?",
+        "options": [
+          "Mountain wind",
+          "Cool sea air rushing to warm land during day",
+          "Night wind only",
+          "Storm wind"
+        ],
+        "correct": 1,
+        "explanation": "Land heats faster than sea \u2192 cool air rushes in from sea \u2192 afternoon breeze.",
+        "difficulty": "medium"
+      }
+    ]
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": 1,
+    "title": "Basic Sailing Terms",
+    "subtitle": "The language of the sea",
+    "icon": "\ud83d\udea4",
+    "color": "#4caf50",
+    "sections": [
+      {
+        "title": "\ud83e\udded Parts of a Boat",
+        "content": "**Bow** \u2014 The front of the boat.\n\n**Stern** \u2014 The back of the boat.\n\n**Port** \u2014 The LEFT side when facing the bow. (Port & Left both have 4 letters!)\n\n**Starboard** \u2014 The RIGHT side when facing the bow.\n\n**Hull** \u2014 The main body sitting in the water.\n\n**Deck** \u2014 The surface you walk on.\n\n**Cockpit** \u2014 The open area at the stern where you steer.\n\n**Mast** \u2014 The vertical pole holding the sails.\n\n**Boom** \u2014 The horizontal spar at the bottom of the mainsail.\n\n**Keel** \u2014 The weighted fin under the hull preventing capsizing.\n\n**Rudder** \u2014 The underwater plate that steers the boat.\n\n**Propeller (The Prop)** \u2014 Rotating blades pushing the boat when engine is on."
+      },
+      {
+        "title": "\u26f5 Points of Sail",
+        "content": "**Into the Wind (No-Go Zone)** \u2014 ~45\u00b0 either side of the wind. You CANNOT sail directly into the wind! You must tack.\n\n**Close-Hauled** \u2014 Sailing as close to the wind as possible (~45\u00b0). Sails pulled in tight.\n\n**Beam Reach** \u2014 Wind from the side. Often the FASTEST point of sail. Sails halfway out.\n\n**Broad Reach** \u2014 Wind from behind and to the side. Sails let out further.\n\n**Running** \u2014 Wind directly behind. Sails fully out.\n\n**Luffing** \u2014 Sail flutters because you're too close to the wind. Boat loses power.\n\n**Tacking** \u2014 Turning the BOW through the wind to zigzag upwind.\n\n**Gybing** \u2014 Turning the STERN through the wind going downwind. The BOOM swings across \u2014 DANGEROUS!\n\n**Apparent Wind** \u2014 Wind you FEEL on the boat (true wind + wind from boat movement). Stronger sailing upwind, weaker running."
+      },
+      {
+        "title": "\ud83d\uddc3 Essential Measurements",
+        "content": "**Knot** \u2014 Speed. 1 knot = 1 nautical mile per hour.\n\n**Nautical Mile (nm)** \u2014 1.852 km = 1 minute of latitude.\n\n**Cable** \u2014 1/10 nm = 185.2m. Short distances.\n\n**Fathom** \u2014 6 feet (1.83m). Depth measure.\n\n**Bearing** \u2014 Direction to an object (000\u00b0-360\u00b0).\n\n**Abeam** \u2014 At right angles (90\u00b0) to port/starboard.\n\n**Windward** \u2014 Side wind comes FROM.\n\n**Leeward** \u2014 Side wind goes TO (sheltered).\n\n**Forward** \u2014 Toward the bow.\n\n**Aft** \u2014 Toward the stern."
+      }
+    ],
+    "quiz": [
+      {
+        "question": "If facing the bow, which side is 'port'?",
+        "options": [
+          "Right",
+          "Left",
+          "Behind",
+          "Above"
+        ],
+        "correct": 1,
+        "explanation": "Port = LEFT when facing the bow. Both 'port' and 'left' have 4 letters!",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the 'no-go zone'?",
+        "options": [
+          "A restricted harbour",
+          "~45\u00b0 either side of the wind \u2014 can't sail there",
+          "Shallow water",
+          "Below deck"
+        ],
+        "correct": 1,
+        "explanation": "You can't sail into the wind. The no-go zone covers ~45\u00b0 either side of wind direction.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the difference between tacking and gybing?",
+        "options": [
+          "Tacking turns bow through wind; gybing turns stern through wind",
+          "They are the same",
+          "Tacking uses engine; gybing uses sails",
+          "Tacking slows down; gybing speeds up"
+        ],
+        "correct": 0,
+        "explanation": "Tacking = bow through wind (upwind). Gybing = stern through wind (downwind) \u2014 boom swings dangerously!",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is 1 nautical mile in km?",
+        "options": [
+          "1.500 km",
+          "1.609 km",
+          "1.852 km",
+          "2.000 km"
+        ],
+        "correct": 2,
+        "explanation": "1 nm = 1.852 km, based on 1 minute of latitude.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is 'apparent wind'?",
+        "options": [
+          "Forecasted wind",
+          "Wind you feel on the boat (true wind + boat movement)",
+          "Wind at the bow only",
+          "Wind that changes randomly"
+        ],
+        "correct": 1,
+        "explanation": "Apparent wind = true wind + wind from boat movement. Different from true wind when moving!",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does a boat's 'boom' do?",
+        "options": [
+          "Makes loud noise",
+          "Holds the bottom of the mainsail horizontally",
+          "Steers the boat",
+          "Generates electricity"
+        ],
+        "correct": 1,
+        "explanation": "The boom is the horizontal spar at the bottom of the mainsail. It swings across during gybing!",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which point of sail is usually fastest?",
+        "options": [
+          "Close-hauled",
+          "Running",
+          "Beam Reach",
+          "Into the wind"
+        ],
+        "correct": 2,
+        "explanation": "Beam reach (wind from the side) is usually the fastest point of sail.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is 'luffing'?",
+        "options": [
+          "Turning the rudder hard",
+          "Sail flutters because too close to the wind",
+          "Dropping the anchor",
+          "Raising the sails"
+        ],
+        "correct": 1,
+        "explanation": "Luffing = sails flap uselessly when too close to wind. You lose power.",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Navigation Fundamentals",
+    "subtitle": "Charts, positions & planning",
+    "icon": "\ud83e\udded",
+    "color": "#2196f3",
+    "sections": [
+      {
+        "title": "\ud83d\uddfa\ufe0f Reading a Nautical Chart",
+        "content": "**Depths (soundings):** Numbers show depth in metres. Shallow areas are highlighted.\n\n**Buoys & beacons:** Marks with colour, shape, and light characteristics written beside them.\n\n**Compass Rose:** Two rings \u2014 outer = TRUE north, inner = MAGNETIC north.\n\n**Latitude:** Horizontal lines (degrees/minutes North/South).\n\n**Longitude:** Vertical lines (degrees/minutes East/West).\n\n**Mediterranean depth note:** Measured from LAT (Lowest Astronomical Tide). Actual depth is usually MORE than charted. Unlike the UK!"
+      },
+      {
+        "title": "\ud83d\udccd Finding Your Position",
+        "content": "**GPS Fix:** Direct coordinates. Always cross-check visually.\n\n**Bearing Fix (2 bearings):** Compass bearing to 2 landmarks. Where plotted lines cross = position.\n\n**Three-Bearing Fix:** 3 bearings form a small triangle (cocked hat). Position is in the centre.\n\n**Transit Fix:** Two landmarks align perfectly. Extremely accurate.\n\n**Dead Reckoning (DR):** Course + distance from last known position. Does NOT include wind/current.\n\n**Estimated Position (EP):** Dead Reckoning PLUS estimated wind and tidal effects. More accurate.\n\n\u26a0\ufe0f Always plot visual fixes to confirm GPS!"
+      },
+      {
+        "title": "\ud83e\uddee Course, Speed & Distance",
+        "content": "**Distance = Speed \u00d7 Time**\n\n**True \u2192 Magnetic \u2192 Compass**\n- Mnemonic: \"West is Best (add), East is Least (subtract)\" (Magnetic to True)\n- In Mallorca, variation is ~0\u00b0W, so True \u2248 Magnetic \u2014 simplifies calculations!\n\n**Deviation:** Compass error from boat's own metal/electronics. Each boat has its own deviation card.\n\n**Leeway:** Sideways drift from wind. Steer INTO wind to compensate.\n\n**Speed Through Water (STW)** vs **Speed Over Ground (SOG)** \u2014 they differ when there is current.\n\n**1 nm** = **1 minute of latitude** = **1.852 km** = **10 cables**."
+      }
+    ],
+    "quiz": [
+      {
+        "question": "What does the outer ring of a compass rose show?",
+        "options": [
+          "Magnetic north",
+          "True north",
+          "Deviation",
+          "Variation"
+        ],
+        "correct": 1,
+        "explanation": "Outer ring = TRUE north (0\u00b0/360\u00b0). Inner ring = MAGNETIC north.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In the Med, charted depths are measured from:",
+        "options": [
+          "Mean Sea Level",
+          "Highest Tide",
+          "Lowest Astronomical Tide",
+          "Current waterline"
+        ],
+        "correct": 2,
+        "explanation": "LAT means actual depth is usually MORE than charted \u2014 reassuring for navigation!",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is DR vs EP?",
+        "options": [
+          "Same thing",
+          "EP adds wind/current effects to DR",
+          "DR uses GPS",
+          "DR is more accurate"
+        ],
+        "correct": 1,
+        "explanation": "Dead Reckoning = course + distance only. Estimated Position adds wind/tidal effects.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "If you sail 6 knots for 30 minutes, distance?",
+        "options": [
+          "6 nm",
+          "3 nm",
+          "2 nm",
+          "12 nm"
+        ],
+        "correct": 1,
+        "explanation": "Distance = 6 \u00d7 0.5 = 3 nautical miles.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is 'leeway'?",
+        "options": [
+          "Space between boats",
+          "Sideways drift caused by wind",
+          "Amount of sail",
+          "Chart error"
+        ],
+        "correct": 1,
+        "explanation": "Leeway = sideways movement from wind. You steer windward to compensate.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is a 'transit'?",
+        "options": [
+          "Ferry crossing",
+          "Two landmarks aligned perfectly for accurate position",
+          "A buoy",
+          "A GPS waypoint"
+        ],
+        "correct": 1,
+        "explanation": "A transit = two fixed marks align visually. Extremely accurate position line.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In Mallorca, variation is approximately:",
+        "options": [
+          "5\u00b0 West",
+          "10\u00b0 East",
+          "~0\u00b0 (negligible)",
+          "15\u00b0 West"
+        ],
+        "correct": 2,
+        "explanation": "Mediterranean variation is near zero, so True \u2248 Magnetic \u2014 simplifies things!",
+        "difficulty": "hard"
+      },
+      {
+        "question": "STW vs SOG difference is caused by:",
+        "options": [
+          "GPS error",
+          "Current affecting the boat",
+          "Compass deviation",
+          "Wind in sails"
+        ],
+        "correct": 1,
+        "explanation": "STW = speed through water. SOG = speed over ground. Current makes them differ.",
+        "difficulty": "medium"
+      }
+    ]
+  }
+]

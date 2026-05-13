@@ -1,0 +1,46 @@
+Welcome back to the Day Skipper Study Podcast.
+This is Module 2: Navigation Fundamentals, reading charts and finding your position.
+
+In this episode, you'll learn how to interpret a nautical chart, understand the five methods of finding your position, and master the relationship between course, speed, and distance.
+
+Let's start with Reading a Nautical Chart.
+
+A nautical chart is your map of the sea. It shows depth soundings in metres, buoys and beacons with their colour, shape, and light characteristics, and all land features including coastlines, harbours, rocks, and wrecks.
+
+Every chart has a Compass Rose. It has two rings: the outer ring shows True North, and the inner ring shows Magnetic North. The difference between the two is called Variation.
+
+Latitude lines run horizontally. Longitude lines run vertically.
+The scale is shown as one-to-something, meaning one centimetre on the chart equals that many centimetres in reality.
+
+Important note for the Mediterranean: depths are measured from the Lowest Astronomical Tide. This means the actual depth is usually more than what is shown on the chart. This is reassuring for navigation.
+
+Now, Finding Your Position.
+
+There are five methods. The most common is a GPS Fix, where your GPS gives you coordinates directly. But always cross-check visually, because electronics can fail.
+
+A Bearing Fix uses a compass bearing to two known landmarks. Plot those bearings on the chart, and where the lines cross is your position.
+
+A Three-Bearing Fix is even more accurate. Three bearings form a small triangle called a cocked hat. If the triangle is small, your position is near the centre.
+
+The Transit Fix is the most accurate method. When two landmarks align perfectly, one behind the other, you have an extremely accurate position line. Transits are often marked on charts for safe channel navigation.
+
+The Depth Fix uses your echo sounder. Compare the measured depth with chart soundings. Useful in areas where the depth profile is distinctive.
+
+Dead Reckoning, or D-R, estimates your position from a known starting point using course and distance. It does not account for wind or current.
+
+Estimated Position, or E-P, adds the estimated effects of wind and tidal current to dead reckoning, giving a much more accurate fix.
+
+Finally, Course, Speed, and Distance. The golden formula: Distance equals Speed multiplied by Time.
+
+To convert bearings: True becomes Magnetic becomes Compass. The mnemonic is: West is Best, add. East is Least, subtract.
+
+In Mallorca, the magnetic variation is approximately zero degrees. This means True equals Magnetic, simplifying your calculations significantly.
+
+Deviations are caused by the boat's own metal and electronics affecting the compass.
+Leeway is the sideways drift caused by wind. You must steer slightly into the wind to compensate.
+
+Speed Through Water differs from Speed Over Ground when there is current affecting the boat.
+
+That completes Module 2. Practice plotting fixes on a chart whenever you can. In the next episode, we cover COLREGs, the rules to prevent collisions at sea.
+
+End of Module 2.

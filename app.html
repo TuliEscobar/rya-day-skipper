@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Day Skipper Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#0a0e17; --surface:#131827; --surface2:#1a2035; --surface3:#222a45;
+  --primary:#4fc3f7; --primary-dark:#0288d1; --success:#4caf50; --success-dark:#2e7d32;
+  --error:#f44336; --error-dark:#c62828; --warning:#ff9800; --purple:#bb86fc;
+  --text:#e8eaf6; --text-dim:#8892b0; --gold:#ffd700; --streak:#ff6b35;
+}
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+.header { background:linear-gradient(135deg,var(--surface),var(--surface2)); border-bottom:2px solid rgba(79,195,247,.15); padding:12px 16px; position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; }
+.header-left { display:flex; align-items:center; gap:8px; }
+.logo { font-size:20px; font-weight:900; color:var(--primary); } .logo span { font-size:22px; }
+.stats-bar { display:flex; gap:12px; align-items:center; }
+.stat { display:flex; align-items:center; gap:4px; font-size:14px; font-weight:700; padding:4px 10px; border-radius:20px; background:var(--surface3); }
+.stat.xp { color:var(--gold); } .stat.streak { color:var(--streak); } .stat.level { color:var(--purple); }
+.screen { display:none; padding:20px 16px 100px; max-width:600px; margin:0 auto; }
+.screen.active { display:block; }
+.module-screen { max-width:650px; margin:0 auto; padding:20px 16px 100px; display:none; }
+.module-screen.active { display:block; }
+.welcome-title { text-align:center; padding:30px 0 10px; font-size:32px; font-weight:900; background:linear-gradient(135deg,var(--primary),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.welcome-sub { text-align:center; color:var(--text-dim); font-size:15px; margin-bottom:30px; }
+.section-title { font-size:18px; font-weight:800; margin:20px 0 12px; display:flex; align-items:center; gap:8px; }
+.module-item { background:var(--surface); border:2px solid var(--surface3); border-radius:16px; padding:16px; margin-bottom:10px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:14px; }
+.module-item:hover { border-color:var(--primary); transform:translateY(-1px); } .module-item:active { transform:scale(.98); }
+.module-item.locked { opacity:.4; cursor:not-allowed; } .module-item.completed { border-color:var(--success); }
+.module-icon-big { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; }
+.module-check { margin-left:auto; font-size:20px; color:var(--text-dim); }
+.module-check.done { color:var(--success); } .module-check.lock-icon { color:var(--text-dim); }
+.cat-info { flex:1; } .cat-name { font-weight:700; font-size:15px; } .cat-desc { font-size:12px; color:var(--text-dim); margin-top:2px; }
+.cat-progress-bar { width:100%; height:6px; background:var(--surface3); border-radius:3px; margin-top:6px; overflow:hidden; }
+.cat-progress-fill { height:100%; border-radius:3px; transition:width .5s; }
+.quiz-score-badge { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:800; margin-top:4px; }
+.quiz-score-badge.perfect { background:rgba(76,175,80,.15); color:var(--success); }
+.quiz-score-badge.good { background:rgba(255,152,0,.15); color:var(--warning); }
+.quiz-score-badge.retry { background:rgba(244,67,54,.15); color:var(--error); }
+.mode-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.mode-card { background:var(--surface); border:2px solid var(--surface3); border-radius:16px; padding:20px 14px; text-align:center; cursor:pointer; transition:all .2s; }
+.mode-card:hover { border-color:var(--primary); transform:translateY(-2px); } .mode-card:active { transform:scale(.97); }
+.mode-icon { font-size:32px; margin-bottom:8px; } .mode-name { font-weight:700; font-size:14px; }
+.mode-desc { font-size:11px; color:var(--text-dim); margin-top:4px; }
+.streak-banner { background:linear-gradient(135deg,#ff6b35,#ff8f65); border-radius:16px; padding:16px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+.streak-icon { font-size:32px; } .streak-info .streak-count { font-size:22px; font-weight:900; }
+.streak-info .streak-label { font-size:13px; opacity:.85; }
+.level-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:10px; font-size:12px; font-weight:800; background:linear-gradient(135deg,var(--purple),#9c57d1); margin-bottom:12px; }
+.back-btn { background:var(--surface3); border:none; color:var(--text); width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.quiz-header { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+.progress-bar-container { flex:1; height:12px; background:var(--surface3); border-radius:6px; overflow:hidden; }
+.progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--purple)); border-radius:6px; transition:width .4s; }
+.quiz-counter { font-size:13px; color:var(--text-dim); font-weight:700; min-width:40px; text-align:right; }
+.question-category-badge { display:inline-flex; align-items:center; gap:6px; background:var(--surface2); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700; margin-bottom:16px; border:1px solid var(--surface3); }
+.question-text { font-size:20px; font-weight:800; line-height:1.4; margin-bottom:24px; }
+.answers { display:flex; flex-direction:column; gap:10px; }
+.answer-btn { background:var(--surface); border:2px solid var(--surface3); border-radius:14px; padding:14px 18px; color:var(--text); font-size:15px; font-weight:600; font-family:'Nunito',sans-serif; cursor:pointer; transition:all .15s; text-align:left; display:flex; align-items:center; gap:12px; }
+.answer-btn:hover { border-color:var(--primary); background:var(--surface2); } .answer-btn:active { transform:scale(.98); }
+.answer-btn .letter { width:28px; height:28px; border-radius:8px; background:var(--surface3); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0; }
+.answer-btn.correct { border-color:var(--success); background:rgba(76,175,80,.12); animation:correctPulse .4s; }
+.answer-btn.correct .letter { background:var(--success); color:white; }
+.answer-btn.wrong { border-color:var(--error); background:rgba(244,67,54,.12); animation:wrongShake .4s; }
+.answer-btn.wrong .letter { background:var(--error); color:white; }
+@keyframes correctPulse { 0%{transform:scale(1)} 50%{transform:scale(1.02)} 100%{transform:scale(1)} }
+@keyframes wrongShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.explanation { margin-top:16px; padding:14px 18px; border-radius:14px; font-size:14px; line-height:1.6; display:none; }
+.explanation.show { display:block; }
+.explanation.correct-exp { background:rgba(76,175,80,.1); border:1px solid rgba(76,175,80,.3); }
+.explanation.wrong-exp { background:rgba(244,67,54,.1); border:1px solid rgba(244,67,54,.3); }
+.next-btn { width:100%; padding:16px; border:none; border-radius:14px; font-size:16px; font-weight:800; font-family:'Nunito',sans-serif; cursor:pointer; margin-top:16px; transition:all .2s; display:none; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; }
+.next-btn.show { display:block; } .next-btn:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(79,195,247,.3); }
+.results-card { background:var(--surface); border-radius:24px; padding:30px 20px; text-align:center; border:2px solid var(--surface3); }
+.results-emoji { font-size:64px; margin-bottom:10px; }
+.results-title { font-size:24px; font-weight:900; margin-bottom:4px; }
+.results-subtitle { font-size:15px; color:var(--text-dim); margin-bottom:24px; }
+.results-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:24px; }
+.result-stat { background:var(--surface2); padding:14px 8px; border-radius:14px; }
+.result-stat .value { font-size:24px; font-weight:900; }
+.result-stat .label { font-size:11px; color:var(--text-dim); margin-top:2px; }
+.xp-earned { font-size:18px; font-weight:800; color:var(--gold); margin-bottom:20px; }
+.result-buttons { display:flex; flex-direction:column; gap:10px; }
+.result-btn { padding:14px; border:none; border-radius:14px; font-size:15px; font-weight:800; font-family:'Nunito',sans-serif; cursor:pointer; transition:all .2s; }
+.result-btn:hover { transform:translateY(-1px); }
+.result-btn.primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; }
+.result-btn.secondary { background:var(--surface2); color:var(--text); border:2px solid var(--surface3); }
+.flashcard-container { perspective:1000px; height:280px; margin:20px 0; cursor:pointer; }
+.flashcard { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .5s; }
+.flashcard.flipped { transform:rotateY(180deg); }
+.flashcard-front,.flashcard-back { position:absolute; width:100%; height:100%; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; backface-visibility:hidden; }
+.flashcard-front { background:linear-gradient(135deg,var(--surface),var(--surface2)); border:2px solid var(--primary); }
+.flashcard-back { background:linear-gradient(135deg,var(--surface2),var(--surface3)); border:2px solid var(--purple); transform:rotateY(180deg); }
+.flashcard-label { font-size:12px; text-transform:uppercase; letter-spacing:2px; color:var(--primary); font-weight:700; margin-bottom:12px; }
+.flashcard-text { font-size:20px; font-weight:800; line-height:1.4; }
+.flashcard-hint { font-size:12px; color:var(--text-dim); margin-top:16px; }
+.flashcard-back .flashcard-text { color:var(--purple); }
+.flashcard-controls { display:flex; gap:12px; margin-top:16px; }
+.fc-btn { flex:1; padding:14px; border:none; border-radius:14px; font-size:15px; font-weight:700; font-family:'Nunito',sans-serif; cursor:pointer; transition:all .2s; }
+.fc-btn.wrong-fc { background:rgba(244,67,54,.15); color:var(--error); }
+.fc-btn.correct-fc { background:rgba(76,175,80,.15); color:var(--success); }
+.fc-btn:hover { transform:translateY(-1px); }
+.type-input { width:100%; padding:16px; background:var(--surface); border:2px solid var(--surface3); border-radius:14px; color:var(--text); font-size:17px; font-weight:600; font-family:'Nunito',sans-serif; margin:16px 0; transition:border-color .2s; }
+.type-input:focus { outline:none; border-color:var(--primary); }
+.type-input.correct-input { border-color:var(--success); background:rgba(76,175,80,.08); }
+.type-input.wrong-input { border-color:var(--error); background:rgba(244,67,54,.08); }
+.check-btn { width:100%; padding:16px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border:none; border-radius:14px; color:white; font-size:16px; font-weight:800; font-family:'Nunito',sans-serif; cursor:pointer; transition:all .2s; }
+.check-btn:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(79,195,247,.3); }
+.confetti-piece { position:fixed; width:10px; height:10px; top:-10px; border-radius:2px; animation:confettiFall 3s linear forwards; z-index:999; pointer-events:none; }
+@keyframes confettiFall { 0%{top:-10px;opacity:1} 100%{top:110vh;opacity:0} }
+.hidden { display:none!important; }
+.section-block { background:var(--surface); border-radius:16px; margin-bottom:16px; border:2px solid var(--surface3); overflow:hidden; }
+.section-header { padding:16px 18px; cursor:pointer; display:flex; align-items:center; gap:12px; font-size:16px; font-weight:700; transition:background .15s; }
+.section-header:hover { background:var(--surface2); }
+.section-arrow { margin-left:auto; transition:transform .3s; font-size:18px; color:var(--text-dim); }
+.section-arrow.open { transform:rotate(90deg); }
+.section-body { padding:0 18px; max-height:0; overflow:hidden; transition:max-height .4s ease,padding .3s ease; }
+.section-body.open { max-height:5000px; padding:0 18px 18px; }
+.section-content { font-size:15px; line-height:1.7; color:var(--text); }
+.section-content strong { color:var(--primary); }
+.section-status { width:10px; height:10px; border-radius:50%; background:var(--surface3); flex-shrink:0; }
+.section-status.read { background:var(--primary); }
+.complete-module-btn { width:100%; padding:18px; border:none; border-radius:16px; font-size:17px; font-weight:800; font-family:'Nunito',sans-serif; cursor:pointer; margin-top:10px; transition:all .2s; background:linear-gradient(135deg,var(--success),var(--success-dark)); color:white; }
+.complete-module-btn:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(76,175,80,.3); }
+.module-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.module-title-big { font-size:22px; font-weight:900; }
+.module-subtitle-big { font-size:13px; color:var(--text-dim); }
+
+</style>
+</head>
+<body>
+<div class="header"><div class="header-left"><div class="logo"><span>⛵</span> Day Skipper</div></div><div class="stats-bar"><div class="stat xp">⭐ <span id="totalXp">0</span></div><div class="stat streak">🔥 <span id="streakCount">0</span></div><div class="stat level">🏆 L<span id="levelNum">1</span></div></div></div>
+<div id="homeScreen" class="screen active">
+<div class="welcome-title">Day Skipper Academy</div>
+<div class="welcome-sub">Learn progressively. Master each module. Pass your exam.</div>
+<div id="streakBanner" class="streak-banner hidden"><div class="streak-icon">🔥</div><div class="streak-info"><div class="streak-count"><span id="bannerStreak">0</span> day streak!</div><div class="streak-label">Keep studying daily</div></div></div>
+<div class="level-badge">🏆 Level <span id="homeLevel">1</span> — <span id="homeLevelTitle">Cadet</span></div>
+<div class="section-title">📚 Learning Modules</div>
+<div id="moduleList"></div>
+<div class="section-title">🎮 Quick Practice</div>
+<div class="mode-cards">
+<div class="mode-card" onclick="startRandomQuiz()"><div class="mode-icon">📝</div><div class="mode-name">Mix Quiz</div><div class="mode-desc">All topics shuffled</div></div>
+<div class="mode-card" onclick="startFlashcards()"><div class="mode-icon">🃏</div><div class="mode-name">Flashcards</div><div class="mode-desc">Swipe to learn</div></div>
+<div class="mode-card" onclick="startTypeChallenge()"><div class="mode-icon">⌨️</div><div class="mode-name">Type Answer</div><div class="mode-desc">Hard mode</div></div>
+<div class="mode-card" onclick="startReview()"><div class="mode-icon">📖</div><div class="mode-name">Review</div><div class="mode-desc">Practice weak spots</div></div>
+</div></div>
+<div id="moduleScreen" class="module-screen">
+<div class="module-header"><button class="back-btn" onclick="goHome()">←</button><div class="module-icon-big" id="modIconBig"></div><div><div class="module-title-big" id="modTitleBig"></div><div class="module-subtitle-big" id="modSubtitleBig"></div></div></div>
+<div id="sectionsContainer"></div>
+<button class="complete-module-btn" id="startQuizBtn" onclick="startModuleQuiz()">Take Module Quiz 📝</button>
+</div>
+<div id="quizScreen" class="screen">
+<div class="quiz-header"><button class="back-btn" onclick="goHome()">←</button><div class="progress-bar-container"><div class="progress-bar-fill" id="quizProgress" style="width:0%"></div></div><div class="quiz-counter"><span id="quizCurrent">1</span>/<span id="quizTotal">8</span></div></div>
+<div class="question-category-badge" id="quizBadge"><span id="quizBadgeIcon">⚓</span><span id="quizBadgeText">Topic</span></div>
+<div class="question-text" id="questionText"></div>
+<div class="answers" id="answersContainer"></div>
+<div class="explanation" id="explanationBox"><strong id="explanationTitle"></strong><span id="explanationText"></span></div>
+<button class="next-btn" id="nextBtn" onclick="nextQuestion()">Continue →</button>
+</div>
+<div id="flashcardScreen" class="screen">
+<div class="quiz-header"><button class="back-btn" onclick="goHome()">←</button><div class="progress-bar-container"><div class="progress-bar-fill" id="fcProgress" style="width:0%"></div></div><div class="quiz-counter"><span id="fcCurrent">1</span>/<span id="fcTotal">20</span></div></div>
+<div class="flashcard-container" onclick="flipCard()"><div class="flashcard" id="flashcard">
+<div class="flashcard-front"><div class="flashcard-label">🤔 Question</div><div class="flashcard-text" id="fcQuestion"></div><div class="flashcard-hint">Tap to reveal</div></div>
+<div class="flashcard-back"><div class="flashcard-label">✅ Answer</div><div class="flashcard-text" id="fcAnswer"></div><div style="margin-top:10px;font-size:13px;color:var(--text-dim)" id="fcExplanation"></div></div>
+</div></div>
+<div class="flashcard-controls"><button class="fc-btn wrong-fc" onclick="fcNext(false)">❌ Still Learning</button><button class="fc-btn correct-fc" onclick="fcNext(true)">✅ Got It</button></div></div>
+<div id="typeScreen" class="screen">
+<div class="quiz-header"><button class="back-btn" onclick="goHome()">←</button><div class="progress-bar-container"><div class="progress-bar-fill" id="typeProgress" style="width:0%"></div></div><div class="quiz-counter"><span id="typeCurrent">1</span>/<span id="typeTotal">10</span></div></div>
+<div class="question-text" id="typeQuestion"></div>
+<div style="font-size:14px;color:var(--text-dim);margin-bottom:8px">Type your answer:</div>
+<input type="text" class="type-input" id="typeInput" placeholder="Type answer..." autocomplete="off">
+<button class="check-btn" id="checkBtn" onclick="checkTypedAnswer()">Check Answer</button>
+<div class="explanation" id="typeExplanation"><strong id="typeExpTitle"></strong><span id="typeExpText"></span></div>
+<button class="next-btn" id="typeNextBtn" onclick="nextTypeQuestion()">Continue →</button>
+</div>
+<div id="resultsScreen" class="screen">
+<div class="results-card">
+<div class="results-emoji" id="resultEmoji">🎉</div>
+<div class="results-title" id="resultTitle">Excellent!</div>
+<div class="results-subtitle" id="resultSubtitle">Getting closer to Day Skipper!</div>
+<div class="results-stats">
+<div class="result-stat"><div class="value" id="resCorrect" style="color:var(--success)">0</div><div class="label">Correct</div></div>
+<div class="result-stat"><div class="value" id="resWrong" style="color:var(--error)">0</div><div class="label">Wrong</div></div>
+<div class="result-stat"><div class="value" id="resPercent" style="color:var(--primary)">0%</div><div class="label">Score</div></div>
+</div>
+<div class="xp-earned">+<span id="resXp">0</span> XP ⭐</div>
+<div class="result-buttons">
+<button class="result-btn primary" id="retryBtn" onclick="retryQuiz()">Try Again 🔄</button>
+<button class="result-btn secondary" id="homeBtn" onclick="goHome()">Back to Home 🏠</button>
+</div></div></div>
+</body>
+<script>
+const MODULES_DATA = [{"id": 1, "title": "Basic Sailing Terms", "subtitle": "The language of the sea", "icon": "🚤", "color": "#4caf50", "sections": [{"title": "🧭 Parts of a Boat", "content": "**Bow** — The front of the boat.\n\n**Stern** — The back of the boat.\n\n**Port** — The LEFT side when facing the bow. (Port & Left both have 4 letters!)\n\n**Starboard** — The RIGHT side when facing the bow.\n\n**Hull** — The main body sitting in the water.\n\n**Deck** — The surface you walk on.\n\n**Cockpit** — The open area at the stern where you steer.\n\n**Mast** — The vertical pole holding the sails.\n\n**Boom** — The horizontal spar at the bottom of the mainsail.\n\n**Keel** — The weighted fin under the hull preventing capsizing.\n\n**Rudder** — The underwater plate that steers the boat.\n\n**Propeller (The Prop)** — Rotating blades pushing the boat when engine is on."}, {"title": "⛵ Points of Sail", "content": "**Into the Wind (No-Go Zone)** — ~45° either side of the wind. You CANNOT sail directly into the wind! You must tack.\n\n**Close-Hauled** — Sailing as close to the wind as possible (~45°). Sails pulled in tight.\n\n**Beam Reach** — Wind from the side. Often the FASTEST point of sail. Sails halfway out.\n\n**Broad Reach** — Wind from behind and to the side. Sails let out further.\n\n**Running** — Wind directly behind. Sails fully out.\n\n**Luffing** — Sail flutters because you're too close to the wind. Boat loses power.\n\n**Tacking** — Turning the BOW through the wind to zigzag upwind.\n\n**Gybing** — Turning the STERN through the wind going downwind. The BOOM swings across — DANGEROUS!\n\n**Apparent Wind** — Wind you FEEL on the boat (true wind + wind from boat movement). Stronger sailing upwind, weaker running."}, {"title": "🗃 Essential Measurements", "content": "**Knot** — Speed. 1 knot = 1 nautical mile per hour.\n\n**Nautical Mile (nm)** — 1.852 km = 1 minute of latitude.\n\n**Cable** — 1/10 nm = 185.2m. Short distances.\n\n**Fathom** — 6 feet (1.83m). Depth measure.\n\n**Bearing** — Direction to an object (000°-360°).\n\n**Abeam** — At right angles (90°) to port/starboard.\n\n**Windward** — Side wind comes FROM.\n\n**Leeward** — Side wind goes TO (sheltered).\n\n**Forward** — Toward the bow.\n\n**Aft** — Toward the stern."}], "quiz": [{"question": "If facing the bow, which side is 'port'?", "options": ["Right", "Left", "Behind", "Above"], "correct": 1, "explanation": "Port = LEFT when facing the bow. Both 'port' and 'left' have 4 letters!", "difficulty": "easy"}, {"question": "What is the 'no-go zone'?", "options": ["A restricted harbour", "~45° either side of the wind — can't sail there", "Shallow water", "Below deck"], "correct": 1, "explanation": "You can't sail into the wind. The no-go zone covers ~45° either side of wind direction.", "difficulty": "easy"}, {"question": "What is the difference between tacking and gybing?", "options": ["Tacking turns bow through wind; gybing turns stern through wind", "They are the same", "Tacking uses engine; gybing uses sails", "Tacking slows down; gybing speeds up"], "correct": 0, "explanation": "Tacking = bow through wind (upwind). Gybing = stern through wind (downwind) — boom swings dangerously!", "difficulty": "medium"}, {"question": "What is 1 nautical mile in km?", "options": ["1.500 km", "1.609 km", "1.852 km", "2.000 km"], "correct": 2, "explanation": "1 nm = 1.852 km, based on 1 minute of latitude.", "difficulty": "easy"}, {"question": "What is 'apparent wind'?", "options": ["Forecasted wind", "Wind you feel on the boat (true wind + boat movement)", "Wind at the bow only", "Wind that changes randomly"], "correct": 1, "explanation": "Apparent wind = true wind + wind from boat movement. Different from true wind when moving!", "difficulty": "medium"}, {"question": "What does a boat's 'boom' do?", "options": ["Makes loud noise", "Holds the bottom of the mainsail horizontally", "Steers the boat", "Generates electricity"], "correct": 1, "explanation": "The boom is the horizontal spar at the bottom of the mainsail. It swings across during gybing!", "difficulty": "easy"}, {"question": "Which point of sail is usually fastest?", "options": ["Close-hauled", "Running", "Beam Reach", "Into the wind"], "correct": 2, "explanation": "Beam reach (wind from the side) is usually the fastest point of sail.", "difficulty": "medium"}, {"question": "What is 'luffing'?", "options": ["Turning the rudder hard", "Sail flutters because too close to the wind", "Dropping the anchor", "Raising the sails"], "correct": 1, "explanation": "Luffing = sails flap uselessly when too close to wind. You lose power.", "difficulty": "easy"}]}, {"id": 2, "title": "Navigation Fundamentals", "subtitle": "Charts, positions & planning", "icon": "🧭", "color": "#2196f3", "sections": [{"title": "🗺️ Reading a Nautical Chart", "content": "**Depths (soundings):** Numbers show depth in metres. Shallow areas are highlighted.\n\n**Buoys & beacons:** Marks with colour, shape, and light characteristics written beside them.\n\n**Compass Rose:** Two rings — outer = TRUE north, inner = MAGNETIC north.\n\n**Latitude:** Horizontal lines (degrees/minutes North/South).\n\n**Longitude:** Vertical lines (degrees/minutes East/West).\n\n**Mediterranean depth note:** Measured from LAT (Lowest Astronomical Tide). Actual depth is usually MORE than charted. Unlike the UK!"}, {"title": "📍 Finding Your Position", "content": "**GPS Fix:** Direct coordinates. Always cross-check visually.\n\n**Bearing Fix (2 bearings):** Compass bearing to 2 landmarks. Where plotted lines cross = position.\n\n**Three-Bearing Fix:** 3 bearings form a small triangle (cocked hat). Position is in the centre.\n\n**Transit Fix:** Two landmarks align perfectly. Extremely accurate.\n\n**Dead Reckoning (DR):** Course + distance from last known position. Does NOT include wind/current.\n\n**Estimated Position (EP):** Dead Reckoning PLUS estimated wind and tidal effects. More accurate.\n\n⚠️ Always plot visual fixes to confirm GPS!"}, {"title": "🧮 Course, Speed & Distance", "content": "**Distance = Speed × Time**\n\n**True → Magnetic → Compass**\n- Mnemonic: \"West is Best (add), East is Least (subtract)\" (Magnetic to True)\n- In Mallorca, variation is ~0°W, so True ≈ Magnetic — simplifies calculations!\n\n**Deviation:** Compass error from boat's own metal/electronics. Each boat has its own deviation card.\n\n**Leeway:** Sideways drift from wind. Steer INTO wind to compensate.\n\n**Speed Through Water (STW)** vs **Speed Over Ground (SOG)** — they differ when there is current.\n\n**1 nm** = **1 minute of latitude** = **1.852 km** = **10 cables**."}], "quiz": [{"question": "What does the outer ring of a compass rose show?", "options": ["Magnetic north", "True north", "Deviation", "Variation"], "correct": 1, "explanation": "Outer ring = TRUE north (0°/360°). Inner ring = MAGNETIC north.", "difficulty": "easy"}, {"question": "In the Med, charted depths are measured from:", "options": ["Mean Sea Level", "Highest Tide", "Lowest Astronomical Tide", "Current waterline"], "correct": 2, "explanation": "LAT means actual depth is usually MORE than charted — reassuring for navigation!", "difficulty": "hard"}, {"question": "What is DR vs EP?", "options": ["Same thing", "EP adds wind/current effects to DR", "DR uses GPS", "DR is more accurate"], "correct": 1, "explanation": "Dead Reckoning = course + distance only. Estimated Position adds wind/tidal effects.", "difficulty": "medium"}, {"question": "If you sail 6 knots for 30 minutes, distance?", "options": ["6 nm", "3 nm", "2 nm", "12 nm"], "correct": 1, "explanation": "Distance = 6 × 0.5 = 3 nautical miles.", "difficulty": "easy"}, {"question": "What is 'leeway'?", "options": ["Space between boats", "Sideways drift caused by wind", "Amount of sail", "Chart error"], "correct": 1, "explanation": "Leeway = sideways movement from wind. You steer windward to compensate.", "difficulty": "medium"}, {"question": "What is a 'transit'?", "options": ["Ferry crossing", "Two landmarks aligned perfectly for accurate position", "A buoy", "A GPS waypoint"], "correct": 1, "explanation": "A transit = two fixed marks align visually. Extremely accurate position line.", "difficulty": "medium"}, {"question": "In Mallorca, variation is approximately:", "options": ["5° West", "10° East", "~0° (negligible)", "15° West"], "correct": 2, "explanation": "Mediterranean variation is near zero, so True ≈ Magnetic — simplifies things!", "difficulty": "hard"}, {"question": "STW vs SOG difference is caused by:", "options": ["GPS error", "Current affecting the boat", "Compass deviation", "Wind in sails"], "correct": 1, "explanation": "STW = speed through water. SOG = speed over ground. Current makes them differ.", "difficulty": "medium"}]}, {"id": 3, "title": "COLREGs Essentials", "subtitle": "Rules to avoid collisions at sea", "icon": "⚖️", "color": "#ff9800", "sections": [{"title": "🚦 The Hierarchy of Vessels", "content": "From highest priority (least responsibility to give way) to lowest:\n\n**1. Not Under Command (NUC)** — Cannot manoeuvre. Shows RED-RED lights.\n\n**2. Restricted in Ability to Manoeuvre (RAM)** — Working on cables, dredging etc. Shows RED-WHITE-RED.\n\n**3. Constrained by Draft** — Only navigates in deep channels. Shows RED-WHITE-RED-RED.\n\n**4. Vessels Fishing** — Active fishing with gear restricting manoeuvrability. RED-WHITE or GREEN-WHITE.\n\n**5. Sailing Vessels** — Under sail only (no motor running).\n\n**6. Power-Driven Vessel** — Any boat using an engine.\n\n⚠️ **Overtaking Rule:** The vessel OVERTAKING another ALWAYS gives way, regardless of type. This OVERRIDES the hierarchy."}, {"title": "⛴️ Standard Crossing Rules (Power vs Power)", "content": "**Head-On:** Both alter course to STARBOARD. Pass PORT-to-PORT.\n\n**Crossing:** If other vessel is on your STARBOARD → YOU GIVE WAY. If on your PORT → YOU STAND ON.\n\n**Give-way vessel:** Should cross BEHIND the stand-on vessel.\n\n**Narrow Channels:** Keep to STARBOARD (right) side. Don't impede vessels using the channel.\n\n**Overtaking:** The vessel from behind (more than 22.5° abaft beam) ALWAYS gives way.\n\n**Mnemonic:** \"If you see RED (port side), go AHEAD (priority). If you see GREEN (starboard), be seen and give way.\""}, {"title": "🔦 Navigation Lights at Night", "content": "**Power vessel:** Masthead (white) + Sidelights (red/green) + Stern (white).\n\n**Sailing vessel:** Sidelights (red/green) + Stern (white). NO masthead light (key difference!)\n\n**Vessel at anchor:** All-round white light. Day signal: ONE BLACK BALL.\n\n**NUC:** Two all-round RED lights vertically. Day: TWO BLACK BALLS.\n\n**RAM:** RED-WHITE-RED vertically. Day: BALL-DIAMOND-BALL.\n\n⚠️ White light only at night = someone coming toward you or going away. Check movement!"}], "quiz": [{"question": "Two power vessels head-on. Both should:", "options": ["One gives way", "Both turn port", "Both alter to starboard", "Both stop"], "correct": 2, "explanation": "Head-on: BOTH alter to starboard, pass port-to-port.", "difficulty": "easy"}, {"question": "You see a vessel on your starboard side. Who gives way?", "options": ["They do", "You do", "Both stop", "The larger vessel"], "correct": 1, "explanation": "Vessel on your starboard = YOU give way.", "difficulty": "easy"}, {"question": "Two vertical RED lights at night mean:", "options": ["Fishing", "Not under command", "Restricted ability", "At anchor"], "correct": 1, "explanation": "2 red lights vertically = Not Under Command.", "difficulty": "medium"}, {"question": "Vessel at anchor day signal?", "options": ["Two black balls", "One black ball", "Red flag", "Nothing"], "correct": 1, "explanation": "One black ball in the forepart.", "difficulty": "easy"}, {"question": "5 short blasts mean:", "options": ["Turning port", "Reversing", "Don't understand your intentions", "Distress"], "correct": 2, "explanation": "5+ short = doubt signal 'What are you doing?!'", "difficulty": "medium"}, {"question": "Sailing vessel night lights differ from power vessel by:", "options": ["Shows masthead light", "Does NOT show masthead light", "Shows only white", "Shows yellow"], "correct": 1, "explanation": "Sail vessel shows sidelights+stern, NO masthead light.", "difficulty": "medium"}, {"question": "In narrow channel, keep to:", "options": ["Port", "Starboard", "Centre", "Either"], "correct": 1, "explanation": "Always keep starboard (right) in narrow channels.", "difficulty": "easy"}, {"question": "Sailing vessel overtaking power vessel. Who gives way?", "options": ["Power vessel", "Sailing vessel (overtaking)", "Neither", "Smaller vessel"], "correct": 1, "explanation": "Overtaking vessel ALWAYS gives way, regardless of type.", "difficulty": "medium"}]}, {"id": 4, "title": "Beacons & Buoyage", "subtitle": "IALA Region A (Mediterranean)", "icon": "🔴", "color": "#e91e63", "sections": [{"title": "🌍 IALA Region A Overview", "content": "**Mallorca = Region A** (Europe, Africa, Asia, Australia)\n\n**Mnemonic: 'RED RIGHT RETURNING'** — Keep RED marks to your RIGHT when entering harbour.\n\n5 types of marks:\n1. **Lateral** — Channel boundaries (red/green)\n2. **Cardinal** — Danger marks using compass directions (black/yellow)\n3. **Isolated Danger** — Specific hazard (black with red band)\n4. **Safe Water** — Safe all around (red/white stripes)\n5. **Special** — Yellow marks (cables, pipelines, farms)"}, {"title": "🔴🟢 Lateral Marks (Region A)", "content": "**Starboard Hand** (channel on RIGHT):\n- RED, CONICAL shape, RED light, EVEN numbers (2,4,6...)\n\n**Port Hand** (channel on LEFT):\n- GREEN, CAN shape, GREEN light, ODD numbers (1,3,5...)\n\n⚠️ When LEAVING harbour, RED marks are on your LEFT!\n\n**Preferred Channel Mark:** Red/green striped.\n- RED top = preferred channel to STARBOARD\n- GREEN top = preferred channel to PORT"}, {"title": "⚫🟡 Cardinal Marks", "content": "**North** — Safe water to NORTH. Cones UP (▲▲). Light: continuous quick flash.\n\n**East** — Safe water to EAST. Cones point-to-point (▼▲). 3 flashes.\n\n**South** — Safe water to SOUTH. Cones DOWN (▼▼). 6+long flashes.\n\n**West** — Safe water to WEST. Cones base-to-base (▲▼). 9 flashes.\n\n**Memory tips:**\n- NORTH cones = UP (like on a map)\n- EAST = 3 flashes (East has 4... just remember 3)\n- WEST = 9 flashes\n- Think of a clock: N(0), E(3), S(6), W(9)!"}], "quiz": [{"question": "In Region A, starboard hand mark colour?", "options": ["Green", "Red", "Yellow", "Black"], "correct": 1, "explanation": "Region A: Starboard=Red, Port=Green.", "difficulty": "easy"}, {"question": "North cardinal topmark?", "options": ["Two cones up", "Two cones down", "Base to base", "Point to point"], "correct": 0, "explanation": "North = both cones point UP (▲▲)", "difficulty": "medium"}, {"question": "East cardinal flashes how many times?", "options": ["3", "6", "9", "Continuous"], "correct": 0, "explanation": "East = 3 flashes. Think of a clock: N(0), E(3), S(6), W(9)!", "difficulty": "medium"}, {"question": "Starboard hand mark shape in Region A?", "options": ["Can", "Conical", "Sphere", "Pillar"], "correct": 1, "explanation": "Starboard = conical shape in Region A.", "difficulty": "easy"}, {"question": "Preferred channel with red top means:", "options": ["Go to port", "Go to starboard", "Danger ahead", "Safe water"], "correct": 1, "explanation": "Red top = preferred channel to STARBOARD. Go to starboard side.", "difficulty": "medium"}, {"question": "Yellow buoy indicates:", "options": ["Port mark", "Special mark (cable/pipeline)", "Safe water", "Cardinal"], "correct": 1, "explanation": "Yellow = Special Mark (cables, pipelines, marine farms).", "difficulty": "easy"}, {"question": "South cardinal colour pattern?", "options": ["Black/Yellow/Black", "Yellow/Black/Yellow", "All black", "All yellow"], "correct": 1, "explanation": "South = Yellow black Yellow top-mid-bottom.", "difficulty": "medium"}, {"question": "Isolated danger mark topmark?", "options": ["One cone up", "Two black spheres vertically", "Two cones down", "Single sphere"], "correct": 1, "explanation": "Two black spheres vertically marks an isolated danger.", "difficulty": "hard"}]}, {"id": 5, "title": "Weather & Tides", "subtitle": "Mediterranean environment", "icon": "🌪️", "color": "#00bcd4", "sections": [{"title": "💨 Beaufort Scale", "content": "**0-1 (0-3 kt):** Calm. Mirror sea.\n**2-3 (4-10 kt):** Light. Good sailing.\n**4 (11-16 kt):** Moderate. Whitecaps.\n**5 (17-21 kt):** Fresh. Large waves. Challenging.\n**6 (22-27 kt):** Strong. Difficult for small boats.\n**7 (28-33 kt):** Near gale. Sea heaps up.\n⚠️ **8+ (34+ kt):** GALE. Small craft stay in harbour!\n\nEstimating: Force 4 = branches move. Force 6 = umbrella hard. Force 7 = hard to walk."}, {"title": "🌡️ Reading a Barometer", "content": "Normal: ~1013 hPa.\n\nRISING = improving weather.\nFALLING = deteriorating weather.\nFast fall (>3 hPa/hr) = STORM COMING!\nSlow fall (1-2 hPa/hr) = change in 12-24h.\n\n⚠️ In Med: sudden temp drop + falling barom = thunderstorm. Check daily at same time — trend matters more than value."}, {"title": "⛵ Mallorca Local Winds", "content": "**Tramuntana (N/NW)** — The BIG one for Port de Pollença! Channelled through mountains. Force 8-10+. Cold, steady, gusty. Lasts 1-3 days. DO NOT leave harbour! Short steep waves.\n\n**Llevant (E)** — Warm, humid, rain. Autumn.\n**Migjorn (S)** — Warm. Summer.\n**Ponent (W)** — Afternoon sea breeze, localised. Good for sailing.\n**Sea Breeze:** Afternoon wind from sea as land heats up. Predictable. Dies at sunset.\n\n⚠️ Golden Rule: Always check forecast BEFORE departure. Med wind changes faster than expected!"}], "quiz": [{"question": "Small craft must stay in harbour at force:", "options": ["5", "6", "7", "8+"], "correct": 3, "explanation": "Force 8 (Gale, 34-40kt) = small craft stay in harbour.", "difficulty": "easy"}, {"question": "Rapidly falling barometer means:", "options": ["Improving", "Storm approaching", "No change", "Rising tide"], "correct": 1, "explanation": "Fast drop (>3 hPa/hr) = storm approaching!", "difficulty": "easy"}, {"question": "What is the Tramuntana?", "options": ["A boat", "Strong cold northerly wind in Balearics", "A current", "A buoy"], "correct": 1, "explanation": "Tramuntana = strong, gusty N/NW wind channelled through the Serra de Tramuntana mountains.", "difficulty": "easy"}, {"question": "Fresh breeze is force:", "options": ["3", "5", "7", "9"], "correct": 1, "explanation": "Force 5 = Fresh Breeze (17-21 kt).", "difficulty": "easy"}, {"question": "Cumulonimbus clouds indicate:", "options": ["Clear skies", "Imminent thunderstorm", "Steady rain", "Fog"], "correct": 1, "explanation": "Cumulonimbus = thunderstorm with rain, lightning, squalls.", "difficulty": "easy"}, {"question": "Med water level changes are driven more by:", "options": ["Moon phases", "Wind effects", "Temperature", "River flow"], "correct": 1, "explanation": "Med tides are tiny (0.3-0.5m). Wind has much bigger effect on water level.", "difficulty": "hard"}, {"question": "Normal barometric pressure:", "options": ["500 hPa", "850 hPa", "1013 hPa", "1200 hPa"], "correct": 2, "explanation": "Normal = ~1013 hPa. Rising=good, Falling=bad.", "difficulty": "easy"}, {"question": "What creates a sea breeze?", "options": ["Mountain wind", "Cool sea air rushing to warm land during day", "Night wind only", "Storm wind"], "correct": 1, "explanation": "Land heats faster than sea → cool air rushes in from sea → afternoon breeze.", "difficulty": "medium"}]}, {"id": 6, "title": "Safety at Sea", "subtitle": "Emergencies & procedures", "icon": "🚨", "color": "#f44336", "sections": [{"title": "🏊 Man Overboard (MOB)", "content": "**Step 1: SHOUT \"MAN OVERBOARD!\"** — Everyone must hear. POINT and never lose visual contact.\n\n**Step 2: Throw flotation** — Life ring, cushion, fender. Press MOB on GPS.\n\n**Step 3: Return manoeuvre**\n\nUnder SAIL — Quick-Stop: keep jib backed, approach from WINDWARD.\n\nUnder POWER: reduce throttle, turn toward person, approach from leeward (wind pushes you TO them).\n\n**Step 4: Recovery** — Boat hook, halyard, ladder. Out ASAP. Warm them, give hot drinks. No alcohol.\n\n⚠️ Water at 15°C = hypothermia in hours. 5°C = minutes. NEVER leave to get gear — TIME IS ENEMY!"}, {"title": "🔥 Fire on Board", "content": "**Class A** (solids): Water or Foam.\n**Class B** (liquids): Foam, CO2, Dry Powder.\n**Class C/E** (electrical): CO2 or Dry Powder. NEVER WATER!\n**Class F** (cooking): Fire blanket.\n\n**FIRE triangle:** Remove ANY = fire dies:\n1. Heat — Cool (water)\n2. Fuel — Close valves/fuel lines\n3. Oxygen — Smother (blanket, CO2)\n\n**Procedure:** Shout FIRE → Attack if small → Isolate fuel/power → Close hatches → MAYDAY if uncontrolled → Prepare abandon.\n\n⚠️ Engine room: Close hatch FIRST, fight through inspection port."}, {"title": "🆘 Distress Equipment", "content": "**Mayday (Ch 16):** Imminent danger to life.\n**Pan-Pan (Ch 16):** Urgent but not life-threatening (engine failure, medical).\n\n**Equipment checklist:**\n- EPIRB — position to satellites\n- Flares — check expiry dates! Red hand (day/night), orange smoke (day), red parachute (night, 40mi)\n- VHF with DSC — auto Mayday with GPS\n- Lifejackets — one per person + whistle + light\n- Life raft — inflatable\n- First aid kit\n- Grab bag — documents, EPIRB, water, warm clothes\n\n⚠️ Flares expire within 3 years! Check regularly."}], "quiz": [{"question": "MOB first action:", "options": ["Call Mayday", "Shout + point at person", "Start engine", "Drop anchor"], "correct": 1, "explanation": "Shout and point first so everyone keeps eyes on the casualty.", "difficulty": "easy"}, {"question": "Electrical fire extinguisher:", "options": ["Water", "Foam", "CO2/Dry Powder", "Wet Chemical"], "correct": 2, "explanation": "CO2 or Dry Powder. WATER conducts electricity — dangerous!", "difficulty": "easy"}, {"question": "Distress VHF channel:", "options": ["Ch 09", "Ch 12", "Ch 16", "Ch 72"], "correct": 2, "explanation": "Ch 16 (156.8 MHz) is international distress frequency.", "difficulty": "easy"}, {"question": "Mayday vs Pan-Pan:", "options": ["Mayday is fun", "Mayday=imminent danger; Pan-Pan=urgent not life-threatening", "Pan-Pan=weather only", "Same thing"], "correct": 1, "explanation": "Mayday = IMMEDIATE danger. Pan-Pan = urgent but not life-threatening.", "difficulty": "medium"}, {"question": "DSC button on VHF:", "options": ["Changes channel", "Sends automatic Mayday with GPS position", "Adjusts volume", "Turns on GPS"], "correct": 1, "explanation": "DSC sends digital Mayday with your GPS position instantly.", "difficulty": "medium"}, {"question": "Red parachute flare visible up to:", "options": ["1 mile", "5 miles", "20 miles", "40 miles"], "correct": 3, "explanation": "Red parachute flare = visible up to 40 miles at night.", "difficulty": "hard"}, {"question": "First step in fire procedure:", "options": ["Close all hatches", "Shout FIRE to alert everyone", "Call Mayday", "Abandon ship"], "correct": 1, "explanation": "Alert everyone first so they can help react.", "difficulty": "easy"}, {"question": "When abandoning ship you should:", "options": ["Jump immediately", "Stay with vessel if possible", "Swim to shore", "Remove lifejacket"], "correct": 1, "explanation": "Floating boat easier to spot than a person. Stay if possible.", "difficulty": "easy"}]}, {"id": 7, "title": "VHF Phraseology", "subtitle": "Maritime communication in English", "icon": "📻", "color": "#3f51b5", "sections": [{"title": "🆘 Emergency Calls", "content": "**MAYDAY** — Life-threatening emergency:\n\nMAYDAY × 3 → Ship name × 3 → Position → Nature of distress → Assistance needed → PAX count → Description → OVER\n\nExample:\nMAYDAY MAYDAY MAYDAY\nThis is SEA BREEZE SEA BREEZE SEA BREEZE\nMAYDAY SEA BREEZE\nPosition: 39-52 North, 003-05 East\nTaking on water rapidly\nImmediate assistance required\n4 persons on board\nWhite sailing vessel 12 metres\nOVER\n\n**PAN-PAN** — Urgency (not life-threatening):\nPAN-PAN × 3 → All stations × 3 → Ship × 3 → Position → Nature → Help needed → OVER\n\n**SÉCURITÉ** — Safety warning:\nSÉCURITÉ × 3 → All stations × 3 → Ship × 3 → Warning → OVER"}, {"title": "⚓ Harbour & Routine Communications", "content": "**Calling another boat:**\n[Name × 3] → This is [Your boat × 3] → [Short reason] → OVER\n\n**Arriving at harbour:**\n\"[Harbour name × 3], this is [Boat × 3]. Requesting berthing. ETA [time]. Length [X] metres, draft [Y]. Requesting visitor berth. OVER\"\n\n**Departure report:**\n\"[Base/Coastguard name], this is [Boat]. Departing for [destination]. [X] persons aboard. ETD [time]. OVER\"\n\n**Routine check-in:**\n\"[Base], this is [Boat]. Daily check: all systems normal. Position [where]. All crew accounted for. OVER\""}, {"title": "🔤 Phonetic Alphabet & Numbers", "content": "**Alphabet:** Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliet, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.\n\n**Numbers:** 0-ZERO, 1-WUN, 2-TOO, 3-TREE, 4-FOW-er, 5-FIFE, 6-SIX, 7-SEV-en, 8-AIT, 9-NIN-er.\n\n**VHF Terms:**\n- OVER = my turn to speak finished, expect reply\n- OUT = conversation over, no reply\n- ROGER = received/understood\n- WILCO = will comply\n- SAY AGAIN = repeat\n- STAND BY = wait/momentarily\n- CORRECTION = I made an error, here is correct info\n- I SAY AGAIN = I will repeat"}], "quiz": [{"question": "End of transmission expecting reply:", "options": ["FINISH", "OUT", "OVER", "DONE"], "correct": 2, "explanation": "OVER = I'm finished, expect your reply. OUT=conversation done.", "difficulty": "easy"}, {"question": "Mayday order starts with:", "options": ["Position", "Ship name", "MAYDAY × 3", "Nature of distress"], "correct": 2, "explanation": "MAYDAY × 3 FIRST, then ship name × 3.", "difficulty": "easy"}, {"question": "Number 9 in marine phonetics:", "options": ["Nine", "Nine-er", "Niner", "Ninety"], "correct": 2, "explanation": "9 = 'Niner' (distinguish from 'five' over static).", "difficulty": "easy"}, {"question": "Correct Mayday sequence:", "options": ["Position then ship", "Mayday×3→ship×3→position→nature→help→PAX", "Sécurité→ship→warning", "OVER→ship→message"], "correct": 1, "explanation": "MAYDAY×3→Ship×3→Position→Nature→Help→PAX→Description.", "difficulty": "medium"}, {"question": "How to spell 'POLLNÇA' phonetically?", "options": ["Papa Oscar Lima Lima Quebec Alfa", "Papa Oscar London Quebec Alpha", "Peter Oscar Lima Quebec Alfa", "Papa Oscar Lima Quebec Alfa"], "correct": 0, "explanation": "P-Papa, O-Oscar, L-Lima, L-Lima, Ç=Q(uebec), A-Alfa.", "difficulty": "medium"}, {"question": "Channel 16 is used for:", "options": ["All conversations", "Distress, safety, initial contact only", "Weather only", "Ordering food"], "correct": 1, "explanation": "Ch 16 is for Mayday/Pan-Pan/Sécurité and initial contact only.", "difficulty": "easy"}, {"question": "'Say Again' means:", "options": ["Repeat your message", "I agree", "Go ahead", "Switch channel"], "correct": 0, "explanation": "Say Again = please repeat.", "difficulty": "easy"}, {"question": "'Loud and Clear' means:", "options": ["You're shouting", "Signal strong and understandable", "Channel busy", "Change channel"], "correct": 1, "explanation": "Signal received perfectly.", "difficulty": "easy"}]}, {"id": 8, "title": "Day Skipper Final Exam", "subtitle": "Mixed advanced challenge", "icon": "🏆", "color": "#9c27b0", "sections": [{"title": "🎓 Pre-Exam Checklist", "content": "Before the RYA Day Skipper exam, ensure you know:\n\n✅ Navigation — Plotting bearings, calculating courses, variation/deviation, DR vs EP.\n✅ COLREGs — Priority vessel, crossing, overtaking, lights, signals.\n✅ Buoyage — All IALA Region A marks, lateral, cardinal.\n✅ Weather — Beaufort scale, barometer reading, local winds.\n✅ Safety — MOB, fire, abandon ship, distress signals.\n✅ VHF — Mayday procedure, phonetic alphabet, harbour communications.\n✅ Tides — LAT (Mediterranean), tidal heights (less relevant in Med).\n✅ Practical — Berthing, MOB, pilotage, sail handling, helming."}, {"title": "🌊 Exam Day Tips", "content": "- Arrive early, well-rested, well-fed.\n- Bring your own chart tools: parallel rulers, dividers, pencil, eraser.\n- Read questions carefully — many are trick questions.\n- If stuck, use elimination — rule out obviously wrong answers first.\n- Double-check calculations.\n- On the practical: keep your cool, communicate clearly with your examiner.\n- For the practical VHF: remember OVER at the end of each transmission.\n- The examiner evaluates your ability to SKIPPER — show leadership, decision-making, safety awareness."}], "quiz": [{"question": "You see a red conical buoy. You're entering harbour. Which side do you keep it on?", "options": ["Left", "Right", "Pass over it", "Go around either side"], "correct": 1, "explanation": "Red conical = starboard hand mark in Region A. 'Red Right Returning' = keep to your right.", "difficulty": "medium"}, {"question": "In a MOB situation under power, which side do you approach from?", "options": ["Windward", "Leeward (wind pushes you to person)", "From behind", "Directly from above"], "correct": 1, "explanation": "Approach from leeward so wind pushes the boat TOWARD the person.", "difficulty": "medium"}, {"question": "Barometer drops 4 hPa in one hour:", "options": ["Improving weather", "Storm imminent", "Normal fluctuation", "Tide effect"], "correct": 1, "explanation": "Fast fall (>3 hPa/hr) = STORM approaching immediately!", "difficulty": "medium"}, {"question": "Course 270°T, Variation 5° E. Magnetic course?", "options": ["275°M", "265°M", "270°M", "260°M"], "correct": 1, "explanation": "East is Least (subtract). 270°T - 5°E = 265°M.", "difficulty": "hard"}, {"question": "Three RED lights vertical at night:", "options": ["NUC", "RAM", "Constrained by draft", "Fishing"], "correct": 1, "explanation": "RED-WHITE-RED = Restricted in Ability to Manoeuvre.", "difficulty": "hard"}, {"question": "Pan-Pan is for:", "options": ["Life-threatening emergency", "Urgent but not life-threatening", "Weather only", "Practice"], "correct": 1, "explanation": "Pan-Pan = urgent situation (engine failure, medical) but no immediate danger to life.", "difficulty": "easy"}, {"question": "Overtaking another vessel. You see their:", "options": ["Both sidelights (red+green)", "Stern light only (white)", "Masthead light only", "Cardinal mark"], "correct": 1, "explanation": "From behind: you see the stern light (white) and possibly masthead lights. Not sidelights.", "difficulty": "hard"}, {"question": "In the Med, charted depths relative to actual:", "options": ["Less than actual", "More than actual", "Exactly the same", "Randomly different"], "correct": 0, "explanation": "Med charts use LAT (lowest tide). Actual depth is usually MORE than shown.", "difficulty": "easy"}]}];
+const QUIZ_POOL = [{"category": "Navegación", "question": "What does the nautical term 'knot' measure?", "options": ["Distance travelled", "Speed through water", "Depth below keel", "Wind force"], "correct": 1, "explanation": "1 knot = 1 nautical mile per hour. It measures speed, not distance.", "difficulty": "easy"}, {"category": "Navegación", "question": "If Variation is 5° West and your Magnetic course is 090°M, what is the True course?", "options": ["085°T", "090°T", "095°T", "080°T"], "correct": 2, "explanation": "West is Best (add). 090°M + 5°W = 095°T.", "difficulty": "medium"}, {"category": "Navegación", "question": "What is 1 nautical mile in kilometres?", "options": ["1.609 km", "1.852 km", "2.000 km", "1.500 km"], "correct": 1, "explanation": "1 nautical mile = 1.852 km exactly (1 minute of latitude).", "difficulty": "easy"}, {"category": "Navegación", "question": "What does 'Dead Reckoning' (DR) NOT account for?", "options": ["Course steered", "Speed through water", "Wind and current effects", "Time elapsed"], "correct": 2, "explanation": "Dead Reckoning only uses course and distance. It does NOT include wind/current — that's Estimated Position (EP).", "difficulty": "medium"}, {"category": "Navegación", "question": "What is the standard datum used for GPS and modern charts?", "options": ["OSGB36", "WGS84", "ED50", "NAD27"], "correct": 1, "explanation": "WGS84 (World Geodetic System 1984) is the global standard for GPS.", "difficulty": "easy"}, {"category": "Navegación", "question": "If you sail at 6 knots for 45 minutes, how far do you travel?", "options": ["3.0 nm", "4.5 nm", "6.0 nm", "2.5 nm"], "correct": 1, "explanation": "Distance = Speed × Time = 6 × (45/60) = 6 × 0.75 = 4.5 nautical miles.", "difficulty": "medium"}, {"category": "Navegación", "question": "What is CPA in navigation?", "options": ["Course Per Alteration", "Closest Point of Approach", "Compass Point Azimuth", "Critical Position Alert"], "correct": 1, "explanation": "CPA = Closest Point of Approach, used with AIS to assess collision risk.", "difficulty": "medium"}, {"category": "Navegación", "question": "What is the mnemonic for applying magnetic variation?", "options": ["East is Most, West is Least", "West is Best, East is Least", "Add for East, Subtract for West", "Red is Dead, Green is Mean"], "correct": 1, "explanation": "West is Best (add), East is Least (subtract). Apply variation to Magnetic to get True.", "difficulty": "medium"}, {"category": "COLREGs", "question": "Two power-driven vessels are crossing. Who gives way?", "options": ["The vessel on the left", "The vessel with the other on its starboard side", "The larger vessel", "The faster vessel"], "correct": 1, "explanation": "If you see another vessel on your starboard side, YOU are the give-way vessel.", "difficulty": "easy"}, {"category": "COLREGs", "question": "What does a vessel showing 3 all-round red lights in a vertical line indicate?", "options": ["Not under command", "Restricted in ability to manoeuvre", "Constrained by draft", "Fishing vessel"], "correct": 1, "explanation": "3 all-round red lights = Restricted in Ability to Manoeuvre (RAM).", "difficulty": "hard"}, {"category": "COLREGs", "question": "A sailing vessel overtaking a power-driven vessel must:", "options": ["Maintain course and speed", "Keep out of the way", "Sound 1 short blast", "Show a red flag"], "correct": 1, "explanation": "The overtaking vessel ALWAYS keeps out of the way, regardless of whether it is sailing or power-driven.", "difficulty": "medium"}, {"category": "COLREGs", "question": "In a head-on situation between two power vessels, both should alter course to:", "options": ["Port", "Starboard", "Maintain course", "Stop engines"], "correct": 1, "explanation": "Both vessels alter course to starboard so they pass port-to-port.", "difficulty": "easy"}, {"category": "COLREGs", "question": "What does 5 or more short blasts on the horn mean?", "options": ["I am reversing", "I am turning to port", "I do not understand your intentions", "I am in distress"], "correct": 2, "explanation": "5+ short blasts = doubt signal — 'I don't understand what you're doing!'", "difficulty": "medium"}, {"category": "COLREGs", "question": "A vessel at anchor during the day must display:", "options": ["Two cones apex together", "One black ball in the forepart", "A red flag", "Nothing"], "correct": 1, "explanation": "A vessel at anchor displays one black ball where it can best be seen.", "difficulty": "easy"}, {"category": "COLREGs", "question": "What lights does a vessel under 7 metres show at night if anchored in a narrow channel?", "options": ["No lights needed", "All-round white light", "Red over green", "Sidelights only"], "correct": 1, "explanation": "Small vessels in narrow channels must show an all-round white light if possible.", "difficulty": "hard"}, {"category": "COLREGs", "question": "In restricted visibility, a power-driven vessel making way sounds:", "options": ["Two prolonged blasts every 2 min", "One prolonged blast every 2 min", "One short blast every 1 min", "Three blasts every 2 min"], "correct": 1, "explanation": "Power-driven vessel making way in restricted visibility: 1 prolonged blast every ≤2 minutes.", "difficulty": "medium"}, {"category": "Balizaje", "question": "In IALA Region A (Mediterranean), what colour is a starboard hand mark?", "options": ["Green", "Red", "Yellow", "Black"], "correct": 1, "explanation": "Region A (Europe): Starboard = Red, Port = Green. (Opposite of Region B USA!)", "difficulty": "easy"}, {"category": "Balizaje", "question": "What topmark does a North cardinal mark have?", "options": ["Two cones pointing up", "Two cones pointing down", "Two cones base to base", "Two cones point to point"], "correct": 0, "explanation": "North cardinal: both cones point UP (▲▲). Safe water is to the North of the mark.", "difficulty": "medium"}, {"category": "Balizaje", "question": "An isolated danger mark is coloured:", "options": ["Yellow", "Red and white vertical stripes", "Black with red horizontal bands", "Red over green"], "correct": 2, "explanation": "Isolated danger marks are black with one or more red horizontal bands. Topmark: two black spheres.", "difficulty": "medium"}, {"category": "Balizaje", "question": "What light rhythm does a safe water mark show?", "options": ["Flashing red", "Quick flashing white", "Isophase white or Occulting white or Long flash white", "Fixed green"], "correct": 2, "explanation": "Safe water marks show isophase, occulting, one long flash every 10s, or Morse 'A'.", "difficulty": "hard"}, {"category": "Balizaje", "question": "An East cardinal mark has which colour pattern?", "options": ["Black over yellow over black", "Yellow over black over yellow", "Black over yellow", "Yellow over black"], "correct": 0, "explanation": "East cardinal: Black-Yellow-Black (top-middle-bottom). Safe water is to the East.", "difficulty": "medium"}, {"category": "Balizaje", "question": "What shape is a starboard hand mark in IALA Region A?", "options": ["Can (cylindrical)", "Conical", "Spherical", "Pillar"], "correct": 1, "explanation": "Starboard marks in Region A are conical (or spar/pillar). Port marks are can-shaped.", "difficulty": "easy"}, {"category": "Meteorología", "question": "What is Beaufort Force 8?", "options": ["Strong breeze", "Near gale", "Gale", "Strong gale"], "correct": 2, "explanation": "Force 8 = Gale (34-40 knots). Small craft should stay in harbour!", "difficulty": "easy"}, {"category": "Meteorología", "question": "A rapidly falling barometer indicates:", "options": ["Improving weather", "Approaching storm/bad weather", "No change", "Rising tide"], "correct": 1, "explanation": "Fast drop in pressure = approaching depression/storm. Take precautions.", "difficulty": "easy"}, {"category": "Meteorología", "question": "What is the Tramuntana?", "options": ["A warm southern wind", "A strong cold northerly wind in the Balearics", "A type of storm", "A tidal current"], "correct": 1, "explanation": "Tramuntana: strong, gusty northerly wind affecting Port de Pollença and north Mallorca.", "difficulty": "easy"}, {"category": "Meteorología", "question": "Cumulonimbus clouds indicate:", "options": ["Clear skies ahead", "Imminent thunderstorm", "Steady rain", "Fog"], "correct": 1, "explanation": "Cumulonimbus = thunderstorm clouds. Expect heavy rain, lightning, and squalls.", "difficulty": "medium"}, {"category": "Meteorología", "question": "What does a halo around the sun suggest?", "options": ["Sunny weather continues", "Rain within 24-48 hours", "Storm is over", "Temperature rising"], "correct": 1, "explanation": "A solar halo (cirrostratus clouds) often indicates rain within 24-48 hours.", "difficulty": "medium"}, {"category": "Seguridad", "question": "In a Man Overboard situation, what is the FIRST thing to do?", "options": ["Call Mayday on VHF", "Shout MAN OVERBOARD and point at the person", "Start the engine", "Throw the anchor"], "correct": 1, "explanation": "First: shout and point to keep eyes on the casualty. Then press MOB on GPS and manoeuvre.", "difficulty": "easy"}, {"category": "Seguridad", "question": "What type of fire extinguisher is used for electrical fires?", "options": ["Water", "Foam", "CO2 or Dry Powder", "Wet Chemical"], "correct": 2, "explanation": "CO2 or Dry Powder for electrical fires. Water conducts electricity — dangerous!", "difficulty": "medium"}, {"category": "Seguridad", "question": "What is the international VHF distress channel?", "options": ["Channel 09", "Channel 12", "Channel 16", "Channel 70"], "correct": 2, "explanation": "Channel 16 (156.8 MHz) is the international distress, safety and calling frequency.", "difficulty": "easy"}, {"category": "Seguridad", "question": "What does an EPIRB do?", "options": ["Sends your position to satellites", "Makes a loud noise", "Inflates the life raft", "Pumps water out"], "correct": 0, "explanation": "EPIRB (Emergency Position Indicating Radio Beacon) transmits your position to search and rescue satellites.", "difficulty": "easy"}, {"category": "Seguridad", "question": "What is hypothermia?", "options": ["Overheating of the body", "Dangerously low body temperature", "Sunstroke", "Dehydration"], "correct": 1, "explanation": "Hypothermia = body temperature below 35°C. Common in cold water survivors. Treat by warming gradually.", "difficulty": "medium"}, {"category": "Seguridad", "question": "When abandoning ship, you should:", "options": ["Jump in immediately", "Stay with the vessel if possible", "Swim to shore", "Remove your lifejacket"], "correct": 1, "explanation": "A floating boat is much easier for rescuers to spot than a person in the water. Stay with the vessel if possible.", "difficulty": "easy"}, {"category": "Fraseología VHF", "question": "What word ends each VHF transmission to indicate it's the other station's turn?", "options": ["FINISH", "OUT", "OVER", "DONE"], "correct": 2, "explanation": "OVER = I've finished speaking and expect a reply. OUT = conversation finished, no reply expected.", "difficulty": "easy"}, {"category": "Fraseología VHF", "question": "What does 'Say Again' mean in marine radio communication?", "options": ["Repeat your message", "I agree", "Go ahead", "Switch channel"], "correct": 0, "explanation": "'Say Again' = please repeat your last message for clarity.", "difficulty": "easy"}, {"category": "Fraseología VHF", "question": "How do you say the number '9' in marine VHF phonetics?", "options": ["Nine", "Nine-er", "Niner", "Ninety"], "correct": 2, "explanation": "In marine VHF: 9 = 'Niner' (to distinguish from 'five' over static).", "difficulty": "medium"}, {"category": "Fraseología VHF", "question": "What is the correct order of distress messages?", "options": ["PAN-PAN, Mayday, Sécurité", "Mayday, position, nature of distress, assistance required", "Sécurité, your ship name, warning", "OVER, your ship name, message"], "correct": 1, "explanation": "MAYDAY ×3 → Ship name ×3 → Position → Nature of distress → Assistance required → POB → Other info", "difficulty": "medium"}, {"category": "Fraseología VHF", "question": "How would you spell 'POLLNÇA' using the phonetic alphabet?", "options": ["Papa Oscar Lima Lima Quebec Alfa", "Papa Oscar London Lima Quebec Alpha", "Peter Oscar Lima Lima Quebec Alfa", "Papa Oscar Lima Lima Quebec Alpha"], "correct": 0, "explanation": "P-Papa, O-Oscar, L-Lima, L-Lima, Ç-Q (closest: Quebec), A-Alfa", "difficulty": "hard"}, {"category": "Fraseología VHF", "question": "What does 'Loud and Clear' mean?", "options": ["You are shouting", "Your signal is strong and understandable", "The channel is busy", "You need to change channel"], "correct": 1, "explanation": "'Loud and Clear' = your signal is received perfectly.", "difficulty": "easy"}, {"category": "Fraseología VHF", "question": "When should you use Channel 16?", "options": ["For all conversations", "Only for distress, safety, and initial contact", "For weather only", "For ordering food from port"], "correct": 1, "explanation": "Ch 16 is for Mayday/Pan-Pan/Sécurité and initial contact only. Move to working channel for routine talk.", "difficulty": "easy"}, {"category": "Avanzado", "question": "What does 'IALA' stand for?", "options": ["International Association of Lighthouse Authorities", "International Association of Law and Aviation", "Intercontinental Agency for Light and Anchor", "Independent Association of Light Arrays"], "correct": 0, "explanation": "IALA = International Association of Marine Aids to Navigation and Lighthouse Authorities.", "difficulty": "hard"}, {"category": "Avanzada", "question": "The Mediterranean typically has tidal ranges of:", "options": ["6-14 metres", "0.3-0.5 metres", "2-3 metres", "No tides at all"], "correct": 1, "explanation": "Mediterranean tides are very small (0.3-0.5m). Wind effects are much more significant.", "difficulty": "medium"}, {"category": "Avanzado", "question": "What is the purpose of a 'leading line' or 'transit' in pilotage?", "options": ["To measure wind speed", "To provide an accurate line of position", "To communicate with harbour", "To calculate tidal height"], "correct": 1, "explanation": "A transit (two marks aligned) gives a very accurate position line — used for safe channel navigation.", "difficulty": "medium"}, {"category": "Avanzado", "question": "What does 'Stand-on vessel' mean?", "options": ["You must stop your engine", "You must maintain course and speed", "You must alter course immediately", "You must anchor"], "correct": 1, "explanation": "Stand-on vessel means you keep your course and speed while the other vessel gives way. BUT you must act if collision seems imminent.", "difficulty": "medium"}, {"category": "Avanzado", "question": "When mooring in the Mediterranean, the most common style is:", "options": ["Med mooring / Stern-to", "Bow to the dock", "Anchoring far out", "Single-point mooring"], "correct": 0, "explanation": "Mediterranean style = stern-to (popa al muelle), using a kedge anchor or lines ashore.", "difficulty": "easy"}, {"category": "Avanzado", "question": "What is the colour sequence of a West cardinal mark?", "options": ["Yellow-Black-Yellow", "Black-Yellow-Black", "Black-Red-Black", "Red-White-Red"], "correct": 0, "explanation": "West cardinal: Yellow-Black-Yellow (top-middle-bottom). Topmark: two cones point-to-point (▼▲).", "difficulty": "hard"}];
+</script>
+<script>
+// === STATE ===
+let state = {
+  xp: 0, streak: 0, lastStudyDate: null, level: 1,
+  moduleProgress: {},
+  wrongAnswers: [], totalAnswered: 0, totalCorrect: 0,
+  categoryProgress: {}
+};
+
+let game = { mode: '', questions: [], currentIndex: 0, correct: 0, xpEarned: 0, answered: false, currentModuleId: null, fcKnow: new Set() };
+
+const levels = [
+  {min:0, title:"Cadet"}, {min:100, title:"Crew"}, {min:300, title:"Comp Crew"},
+  {min:600, title:"Skipper"}, {min:1000, title:"Day Skipper"},
+  {min:1500, title:"Coastal Skipper"}, {min:2500, title:"Yachtmaster"},
+  {min:4000, title:"Yachtmaster Ocean"}
+];
+
+function init() {
+  loadState(); checkStreak(); updateHeader(); renderModuleList();
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('ds_v2');
+    if (s) { const p = JSON.parse(s); Object.assign(state, p); }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('ds_v2', JSON.stringify(state)); } catch (e) {}
+}
+
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (state.lastStudyDate === today) return;
+  const yesterday = new Date(Date.now() - 864e5).toDateString();
+  if (state.lastStudyDate && state.lastStudyDate !== today && state.lastStudyDate !== yesterday) state.streak = 0;
+  saveState();
+}
+
+function recordStudy() {
+  const today = new Date().toDateString();
+  if (state.lastStudyDate !== today) {
+    state.streak = (state.lastStudyDate === new Date(Date.now() - 864e5).toDateString()) ? state.streak + 1 : 1;
+    state.lastStudyDate = today;
+  }
+  saveState(); updateHeader();
+}
+
+function getLevel() {
+  let lvl = levels[0], idx = 0;
+  for (let i = 0; i < levels.length; i++) {
+    if (state.xp >= levels[i].min) { lvl = levels[i]; idx = i; }
+  }
+  const next = idx < levels.length - 1 ? levels[idx + 1].min : lvl.min + 500;
+  return {...lvl, level: idx + 1, progress: Math.min((state.xp - lvl.min) / (next - lvl.min) * 100, 100)};
+}
+
+function updateHeader() {
+  const tx = document.getElementById('totalXp');
+  if (tx) tx.textContent = state.xp;
+  const sc = document.getElementById('streakCount');
+  if (sc) sc.textContent = state.streak;
+  const ln = document.getElementById('levelNum');
+  if (ln) ln.textContent = getLevel().level;
+  const hl = document.getElementById('homeLevel');
+  if (hl) hl.textContent = getLevel().level;
+  const ht = document.getElementById('homeLevelTitle');
+  if (ht) ht.textContent = getLevel().title;
+  const sb = document.getElementById('streakBanner');
+  if (state.streak > 0 && sb) {
+    sb.classList.remove('hidden');
+    const bs = document.getElementById('bannerStreak');
+    if (bs) bs.textContent = state.streak;
+  }
+}
+
+// === MODULE LIST ===
+function renderModuleList() {
+  const container = document.getElementById('moduleList');
+  let html = '';
+
+  MODULES_DATA.forEach(function(mod, i) {
+    var prog = state.moduleProgress[mod.id] || {};
+    var quizBest = prog.quizBest || 0;
+    var totalQ = mod.quiz.length;
+    var pct = totalQ > 0 ? Math.round(quizBest / totalQ * 100) : 0;
+    var passed = prog.quizPassed || false;
+    var unlocked = i === 0 || ((state.moduleProgress[MODULES_DATA[i - 1].id] || {}).quizPassed || false);
+
+    var cls = 'module-item' + (!unlocked ? ' locked' : '') + (passed ? ' completed' : '');
+    var onclick = unlocked ? "openModule(" + mod.id + ")" : "";
+    var checkIcon = passed ? '⭐' : (!unlocked ? '🔒' : '▶');
+
+    var badgeHtml = '';
+    if (quizBest > 0) {
+      var badgeCls = pct >= 80 ? 'perfect' : (pct >= 50 ? 'good' : 'retry');
+      badgeHtml = '<div class="quiz-score-badge ' + badgeCls + '">Best: ' + quizBest + '/' + totalQ + ' (' + pct + '%)</div>';
+    }
+
+    html += '<div class="' + cls + '" onclick="' + onclick + '">';
+    html += '<div class="module-icon-big" style="background:' + mod.color + '22;border:2px solid ' + mod.color + '44">' + mod.icon + '</div>';
+    html += '<div class="cat-info">';
+    html += '<div class="cat-name">' + (passed ? '\u2705 ' : '') + mod.title + '</div>';
+    html += '<div class="cat-desc">' + mod.subtitle + ' \u00B7 ' + mod.sections.length + ' lessons \u00B7 ' + totalQ + ' quiz questions</div>';
+    html += '<div class="cat-progress-bar" style="margin-top:4px"><div class="cat-progress-fill" style="width:' + pct + '%;background:' + (passed ? 'var(--success)' : mod.color) + '"></div></div>';
+    html += badgeHtml;
+    html += '</div>';
+    html += '<span class="module-check ' + (passed ? 'done' : (!unlocked ? 'lock-icon' : '')) + '">' + checkIcon + '</span>';
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+// === OPEN MODULE ===
+function openModule(moduleId) {
+  var mod = null;
+  for (var i = 0; i < MODULES_DATA.length; i++) {
+    if (MODULES_DATA[i].id === moduleId) { mod = MODULES_DATA[i]; break; }
+  }
+  if (!mod) return;
+
+  game.currentModuleId = moduleId;
+
+  var iconEl = document.getElementById('modIconBig');
+  iconEl.textContent = mod.icon;
+  iconEl.style.background = mod.color + '22';
+  iconEl.style.border = '2px solid ' + mod.color + '44';
+  document.getElementById('modTitleBig').textContent = mod.title;
+  document.getElementById('modSubtitleBig').textContent = mod.subtitle;
+
+  var container = document.getElementById('sectionsContainer');
+  var prog = state.moduleProgress[moduleId] || { sectionsRead: [] };
+  var sectionsRead = prog.sectionsRead || [];
+
+  var html = '';
+  for (var j = 0; j < mod.sections.length; j++) {
+    var sec = mod.sections[j];
+    var isRead = sectionsRead.indexOf(j) >= 0;
+    var statusCls = isRead ? 'read' : '';
+    html += '<div class="section-block">';
+    html += '<div class="section-header" onclick="toggleSection(this, ' + moduleId + ', ' + j + ')">';
+    html += '<span class="section-status ' + statusCls + '"></span>';
+    html += '<span style="flex:1">' + sec.title + '</span>';
+    html += '<span class="section-arrow">\u25B6</span>';
+    html += '</div>';
+    html += '<div class="section-body">';
+    html += '<div class="section-content">' + formatContent(sec.content) + '</div>';
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+
+  // Auto-open sections that are unread
+  for (var k = 0; k < mod.sections.length; k++) {
+    if (sectionsRead.indexOf(k) < 0) {
+      (function(idx) {
+        setTimeout(function() {
+          var headers = container.querySelectorAll('.section-header');
+          if (headers[idx]) toggleSection(headers[idx], moduleId, idx);
+        }, 100);
+      })(k);
+      break;
+    }
+  }
+
+  showScreen('moduleScreen');
+}
+
+function toggleSection(headerEl, moduleId, sectionIdx) {
+  var body = headerEl.nextElementSibling;
+  var arrow = headerEl.querySelector('.section-arrow');
+  var dot = headerEl.querySelector('.section-status');
+
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+  if (dot) dot.classList.add('read');
+
+  if (body.classList.contains('open')) {
+    if (!state.moduleProgress[moduleId]) state.moduleProgress[moduleId] = { sectionsRead: [] };
+    if (!state.moduleProgress[moduleId].sectionsRead) state.moduleProgress[moduleId].sectionsRead = [];
+    if (state.moduleProgress[moduleId].sectionsRead.indexOf(sectionIdx) < 0) {
+      state.moduleProgress[moduleId].sectionsRead.push(sectionIdx);
+      state.xp += 5;
+      saveState();
+    }
+  }
+}
+
+function formatContent(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+}
+
+// === MODULE QUIZ ===
+function startModuleQuiz() {
+  var mod = null;
+  for (var i = 0; i < MODULES_DATA.length; i++) {
+    if (MODULES_DATA[i].id === game.currentModuleId) { mod = MODULES_DATA[i]; break; }
+  }
+  if (!mod) return;
+
+  game = {
+    mode: 'module-quiz',
+    questions: shuffle(mod.quiz.slice()),
+    currentIndex: 0, correct: 0, xpEarned: 0, answered: false,
+    currentModuleId: game.currentModuleId, fcKnow: new Set()
+  };
+
+  document.getElementById('quizTotal').textContent = game.questions.length;
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+// === QUICK PRACTICE ===
+function startRandomQuiz() {
+  var qs = shuffle(QUIZ_POOL.slice()).slice(0, 15);
+  game = { mode: 'quiz', questions: qs, currentIndex: 0, correct: 0, xpEarned: 0, answered: false, currentModuleId: null, fcKnow: new Set() };
+  document.getElementById('quizTotal').textContent = qs.length;
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function startFlashcards() {
+  var qs = shuffle(QUIZ_POOL.slice()).slice(0, 20);
+  game = { mode: 'flashcard', questions: qs, currentIndex: 0, correct: 0, xpEarned: 0, answered: false, currentModuleId: null, fcKnow: new Set() };
+  document.getElementById('fcTotal').textContent = qs.length;
+  showScreen('flashcardScreen');
+  renderFlashcard();
+}
+
+function startTypeChallenge() {
+  var qs = shuffle(QUIZ_POOL.slice()).slice(0, 10);
+  game = { mode: 'challenge', questions: qs, currentIndex: 0, correct: 0, xpEarned: 0, answered: false, currentModuleId: null, fcKnow: new Set() };
+  document.getElementById('typeTotal').textContent = qs.length;
+  showScreen('typeScreen');
+  renderTypeQuestion();
+}
+
+function startReview() {
+  if (state.wrongAnswers.length === 0) { alert("No wrong answers yet!"); return; }
+  var qs = shuffle(state.wrongAnswers.slice()).slice(0, 10);
+  game = { mode: 'quiz', questions: qs, currentIndex: 0, correct: 0, xpEarned: 0, answered: false, currentModuleId: null, fcKnow: new Set() };
+  document.getElementById('quizTotal').textContent = qs.length;
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+// === QUIZ LOGIC ===
+function renderQuestion() {
+  var q = game.questions[game.currentIndex];
+  if (!q) return showResults();
+  game.answered = false;
+
+  document.getElementById('quizCurrent').textContent = game.currentIndex + 1;
+  document.getElementById('quizProgress').style.width = (game.currentIndex / game.questions.length * 100) + '%';
+
+  var cat = q.category || 'Module Quiz';
+  document.getElementById('quizBadgeIcon').textContent = cat.substring(0, 2).toUpperCase();
+  document.getElementById('quizBadgeText').textContent = cat;
+  document.getElementById('questionText').textContent = q.question;
+
+  var letters = ['A', 'B', 'C', 'D'];
+  var h = '';
+  for (var i = 0; i < q.options.length; i++) {
+    h += '<button class="answer-btn" onclick="selectAnswer(' + i + ')" id="ans' + i + '">';
+    h += '<span class="letter">' + letters[i] + '</span>';
+    h += '<span>' + q.options[i] + '</span></button>';
+  }
+  document.getElementById('answersContainer').innerHTML = h;
+
+  document.getElementById('explanationBox').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+}
+
+function selectAnswer(idx) {
+  if (game.answered) return;
+  game.answered = true;
+  var q = game.questions[game.currentIndex];
+  var ok = idx === q.correct;
+
+  document.getElementById('ans' + idx).classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) document.getElementById('ans' + q.correct).classList.add('correct');
+
+  var btns = document.querySelectorAll('.answer-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
+
+  var exp = document.getElementById('explanationBox');
+  exp.className = 'explanation show ' + (ok ? 'correct-exp' : 'wrong-exp');
+  document.getElementById('explanationTitle').textContent = ok ? '\u2705 Correct!' : '\u274C Incorrect';
+  document.getElementById('explanationText').textContent = q.explanation;
+  document.getElementById('nextBtn').classList.add('show');
+
+  if (ok) {
+    game.correct++;
+    game.xpEarned += q.difficulty === 'hard' ? 20 : (q.difficulty === 'medium' ? 15 : 10);
+    // Remove from wrong answers
+    state.wrongAnswers = state.wrongAnswers.filter(function(w) { return w.question !== q.question; });
+  } else {
+    var already = false;
+    for (var j = 0; j < state.wrongAnswers.length; j++) {
+      if (state.wrongAnswers[j].question === q.question) { already = true; break; }
+    }
+    if (!already) state.wrongAnswers.push(q);
+  }
+  state.totalAnswered++;
+  if (ok) state.totalCorrect++;
+  saveState();
+}
+
+function nextQuestion() {
+  game.currentIndex++;
+  if (game.currentIndex >= game.questions.length) showResults();
+  else renderQuestion();
+}
+
+// === RESULTS ===
+function showResults() {
+  var total = game.questions.length;
+  var pct = Math.round(game.correct / total * 100);
+
+  if (game.mode === 'module-quiz') {
+    if (!state.moduleProgress[game.currentModuleId]) state.moduleProgress[game.currentModuleId] = {};
+    state.moduleProgress[game.currentModuleId].quizBest = Math.max(
+      state.moduleProgress[game.currentModuleId].quizBest || 0, game.correct
+    );
+    state.moduleProgress[game.currentModuleId].quizPassed = pct >= 60;
+  }
+
+  state.xp += game.xpEarned;
+  recordStudy(); saveState();
+
+  var emoji, title, sub;
+  if (pct >= 90) { emoji = '\U0001f389'; title = 'Outstanding!'; sub = "Ready for the real exam!"; }
+  else if (pct >= 70) { emoji = '\U0001f44f'; title = 'Great Job!'; sub = "Almost Day Skipper level!"; }
+  else if (pct >= 50) { emoji = '\U0001f4aa'; title = 'Good Effort!'; sub = "Keep practising!"; }
+  else { emoji = '\U0001f4da'; title = 'Keep Studying!'; sub = "Review the material and try again!"; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSubtitle').textContent = sub;
+  document.getElementById('resCorrect').textContent = game.correct;
+  document.getElementById('resWrong').textContent = total - game.correct;
+  document.getElementById('resPercent').textContent = pct + '%';
+  document.getElementById('resXp').textContent = game.xpEarned;
+
+  if (game.mode === 'module-quiz') {
+    var passed = state.moduleProgress[game.currentModuleId].quizPassed;
+    document.getElementById('resultSubtitle').textContent = passed
+      ? '\u2705 Module passed! Next module unlocked!'
+      : 'Need 60% to pass (\u2265' + Math.ceil(total * 0.6) + ' correct). Try again!';
+    document.getElementById('retryBtn').textContent = passed
+      ? 'Back to Modules \U0001f4da'
+      : 'Try Again \U0001f504';
+  } else {
+    document.getElementById('retryBtn').textContent = 'Try Again \U0001f504';
+  }
+
+  if (pct >= 70) launchConfetti();
+  showScreen('resultsScreen');
+}
+
+function retryQuiz() {
+  if (game.mode === 'module-quiz' && (state.moduleProgress[game.currentModuleId] || {}).quizPassed) {
+    goHome(); return;
+  }
+  game.questions = shuffle(game.questions.slice());
+  game.currentIndex = 0; game.correct = 0; game.xpEarned = 0;
+  showScreen('quizScreen'); renderQuestion();
+}
+
+// === FLASHCARD ===
+function renderFlashcard() {
+  var q = game.questions[game.currentIndex];
+  if (!q) { state.xp += game.xpEarned; recordStudy(); saveState(); updateHeader(); return showResults(); }
+
+  document.getElementById('fcCurrent').textContent = game.currentIndex + 1;
+  document.getElementById('fcProgress').style.width = (game.currentIndex / game.questions.length * 100) + '%';
+  document.getElementById('fcQuestion').textContent = q.question;
+  document.getElementById('fcAnswer').textContent = q.options[q.correct];
+  document.getElementById('fcExplanation').textContent = q.explanation;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function fcNext(knew) {
+  if (knew) { game.fcKnow.add(game.currentIndex); game.correct++; game.xpEarned += 5; }
+  game.currentIndex++;
+  if (game.currentIndex >= game.questions.length) {
+    state.xp += game.xpEarned; recordStudy(); saveState(); updateHeader(); return showResults();
+  }
+  renderFlashcard();
+}
+
+// === TYPE CHALLENGE ===
+function renderTypeQuestion() {
+  var q = game.questions[game.currentIndex];
+  if (!q) return showResults();
+  game.answered = false;
+
+  document.getElementById('typeCurrent').textContent = game.currentIndex + 1;
+  document.getElementById('typeProgress').style.width = (game.currentIndex / game.questions.length * 100) + '%';
+  document.getElementById('typeQuestion').textContent = q.question;
+  document.getElementById('typeInput').value = '';
+  document.getElementById('typeInput').className = 'type-input';
+  document.getElementById('typeInput').disabled = false;
+  document.getElementById('typeExplanation').classList.remove('show');
+  document.getElementById('typeNextBtn').classList.remove('show');
+  document.getElementById('checkBtn').style.display = 'block';
+  document.getElementById('checkBtn').disabled = false;
+  document.getElementById('typeInput').focus();
+}
+
+function checkTypedAnswer() {
+  if (game.answered) return;
+  game.answered = true;
+  var q = game.questions[game.currentIndex];
+  var input = document.getElementById('typeInput').value.trim().toLowerCase();
+  var correct = q.options[q.correct].toLowerCase();
+  var ok = input.length > 2 && (correct.indexOf(input) >= 0 || input.indexOf(correct.substring(0, 6)) >= 0);
+
+  document.getElementById('typeInput').classList.add(ok ? 'correct-input' : 'wrong-input');
+  document.getElementById('typeInput').disabled = true;
+  document.getElementById('checkBtn').style.display = 'none';
+
+  var exp = document.getElementById('typeExplanation');
+  exp.className = 'explanation show ' + (ok ? 'correct-exp' : 'wrong-exp');
+  document.getElementById('typeExpTitle').textContent = ok ? '\u2705 Correct!' : '\u274C Answer: ' + q.options[q.correct];
+  document.getElementById('typeExpText').textContent = q.explanation;
+  document.getElementById('typeNextBtn').classList.add('show');
+
+  if (ok) { game.correct++; game.xpEarned += 20; }
+  else {
+    var already = false;
+    for (var j = 0; j < state.wrongAnswers.length; j++) {
+      if (state.wrongAnswers[j].question === q.question) { already = true; break; }
+    }
+    if (!already) state.wrongAnswers.push(q);
+  }
+  state.totalAnswered++;
+  if (ok) state.totalCorrect++;
+  saveState();
+}
+
+function nextTypeQuestion() {
+  game.currentIndex++;
+  if (game.currentIndex >= game.questions.length) {
+    state.xp += game.xpEarned; recordStudy(); saveState(); updateHeader(); showResults();
+  } else renderTypeQuestion();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('typeScreen').classList.contains('active')) {
+    var cb = document.getElementById('checkBtn');
+    if (cb.style.display !== 'none' && !cb.disabled) checkTypedAnswer();
+    else if (document.getElementById('typeNextBtn').classList.contains('show')) nextTypeQuestion();
+  }
+});
+
+// === NAVIGATION ===
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.module-screen').forEach(function(s) { s.classList.remove('active'); });
+  var el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+function goHome() {
+  renderModuleList(); updateHeader(); showScreen('homeScreen');
+}
+
+// === UTILS ===
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function launchConfetti() {
+  var colors = ['#ff6b6b', '#ffd700', '#4fc3f7', '#66bb6a', '#ce93d8', '#ff9800'];
+  for (var i = 0; i < 40; i++) {
+    var c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(function(el) { el.remove(); }, 4000, c);
+  }
+}
+
+init();
+
+</script>
+</html>

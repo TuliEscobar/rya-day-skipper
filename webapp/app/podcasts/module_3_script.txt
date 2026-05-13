@@ -1,0 +1,51 @@
+Welcome to the Day Skipper Study Podcast.
+This is Module 3: COLREGs Essentials, rules to avoid collisions at sea.
+
+These rules apply worldwide. Knowing them is not just for the exam, it can save lives.
+
+Let's start with the Hierarchy of Vessels.
+
+Not all vessels are equal under COLREGs. Some must always give way to others.
+
+At the top is a vessel Not Under Command, meaning it cannot manoeuvre due to engine or steering failure. It shows two red lights vertically.
+
+Second is a vessel Restricted in Ability to Manoeuvre, such as one working on cables or dredging. It shows red, white, and red lights vertically.
+
+Third, vessels Constrained by Draft, which can only navigate in deep water channels.
+
+Fourth, vessels engaged in Fishing with gear that restricts their manoeuvrability.
+
+Fifth, sailing vessels under sail alone, with no motor running.
+
+And at the bottom, power-driven vessels, any boat using an engine.
+
+Every vessel must keep clear of those higher in the hierarchy.
+
+There is one critical exception: the Overtaking Rule. The vessel overtaking another always gives way, regardless of vessel type. This rule overrides the entire hierarchy.
+
+Now, Standard Crossing Rules for power versus power vessels.
+
+In a Head-On situation, when two power vessels meet directly, both alter course to starboard so they pass port to port.
+
+In a Crossing situation: if the other vessel is on your starboard side, you are the give-way vessel. If it is on your port side, you are the stand-on vessel and you keep course and speed. The give-way vessel should cross behind the stand-on vessel.
+
+A useful mnemonic: if you see red, meaning the port side of the other vessel, you can go ahead, you have priority. If you see green, meaning the starboard side of the other vessel, be seen and give way.
+
+In Narrow Channels, always keep to the starboard side, just like driving on a road.
+
+Sound signals are equally important.
+One short blast means I am altering to starboard. Two short blasts means altering to port. Three short blasts means I am operating astern propulsion, engines reversing. Five or more short blasts means I do not understand your intentions, essentially, what are you doing?
+
+Navigation Lights at Night.
+
+A power vessel underway shows a masthead white light forward, port red and starboard green sidelights, and a white stern light.
+
+A sailing vessel shows sidelights and a stern light only, with no masthead light, which is the key difference from a powered vessel.
+
+A vessel at anchor displays an all-round white light, and during the day, one black ball.
+
+A vessel not under command shows two all-round red lights vertically, and during the day, two black balls.
+
+That completes Module 3. These rules are the foundation of safe navigation at sea. Next time, we cover Beacons and Buoyage.
+
+End of Module 3.

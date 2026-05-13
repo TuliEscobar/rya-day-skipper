@@ -1,0 +1,355 @@
+[
+  {
+    "id": 6,
+    "title": "Safety at Sea",
+    "subtitle": "Emergencies & procedures",
+    "icon": "\ud83d\udea8",
+    "color": "#f44336",
+    "sections": [
+      {
+        "title": "\ud83c\udfca Man Overboard (MOB)",
+        "content": "**Step 1: SHOUT \"MAN OVERBOARD!\"** \u2014 Everyone must hear. POINT and never lose visual contact.\n\n**Step 2: Throw flotation** \u2014 Life ring, cushion, fender. Press MOB on GPS.\n\n**Step 3: Return manoeuvre**\n\nUnder SAIL \u2014 Quick-Stop: keep jib backed, approach from WINDWARD.\n\nUnder POWER: reduce throttle, turn toward person, approach from leeward (wind pushes you TO them).\n\n**Step 4: Recovery** \u2014 Boat hook, halyard, ladder. Out ASAP. Warm them, give hot drinks. No alcohol.\n\n\u26a0\ufe0f Water at 15\u00b0C = hypothermia in hours. 5\u00b0C = minutes. NEVER leave to get gear \u2014 TIME IS ENEMY!"
+      },
+      {
+        "title": "\ud83d\udd25 Fire on Board",
+        "content": "**Class A** (solids): Water or Foam.\n**Class B** (liquids): Foam, CO2, Dry Powder.\n**Class C/E** (electrical): CO2 or Dry Powder. NEVER WATER!\n**Class F** (cooking): Fire blanket.\n\n**FIRE triangle:** Remove ANY = fire dies:\n1. Heat \u2014 Cool (water)\n2. Fuel \u2014 Close valves/fuel lines\n3. Oxygen \u2014 Smother (blanket, CO2)\n\n**Procedure:** Shout FIRE \u2192 Attack if small \u2192 Isolate fuel/power \u2192 Close hatches \u2192 MAYDAY if uncontrolled \u2192 Prepare abandon.\n\n\u26a0\ufe0f Engine room: Close hatch FIRST, fight through inspection port."
+      },
+      {
+        "title": "\ud83c\udd98 Distress Equipment",
+        "content": "**Mayday (Ch 16):** Imminent danger to life.\n**Pan-Pan (Ch 16):** Urgent but not life-threatening (engine failure, medical).\n\n**Equipment checklist:**\n- EPIRB \u2014 position to satellites\n- Flares \u2014 check expiry dates! Red hand (day/night), orange smoke (day), red parachute (night, 40mi)\n- VHF with DSC \u2014 auto Mayday with GPS\n- Lifejackets \u2014 one per person + whistle + light\n- Life raft \u2014 inflatable\n- First aid kit\n- Grab bag \u2014 documents, EPIRB, water, warm clothes\n\n\u26a0\ufe0f Flares expire within 3 years! Check regularly."
+      }
+    ],
+    "quiz": [
+      {
+        "question": "MOB first action:",
+        "options": [
+          "Call Mayday",
+          "Shout + point at person",
+          "Start engine",
+          "Drop anchor"
+        ],
+        "correct": 1,
+        "explanation": "Shout and point first so everyone keeps eyes on the casualty.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Electrical fire extinguisher:",
+        "options": [
+          "Water",
+          "Foam",
+          "CO2/Dry Powder",
+          "Wet Chemical"
+        ],
+        "correct": 2,
+        "explanation": "CO2 or Dry Powder. WATER conducts electricity \u2014 dangerous!",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Distress VHF channel:",
+        "options": [
+          "Ch 09",
+          "Ch 12",
+          "Ch 16",
+          "Ch 72"
+        ],
+        "correct": 2,
+        "explanation": "Ch 16 (156.8 MHz) is international distress frequency.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Mayday vs Pan-Pan:",
+        "options": [
+          "Mayday is fun",
+          "Mayday=imminent danger; Pan-Pan=urgent not life-threatening",
+          "Pan-Pan=weather only",
+          "Same thing"
+        ],
+        "correct": 1,
+        "explanation": "Mayday = IMMEDIATE danger. Pan-Pan = urgent but not life-threatening.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "DSC button on VHF:",
+        "options": [
+          "Changes channel",
+          "Sends automatic Mayday with GPS position",
+          "Adjusts volume",
+          "Turns on GPS"
+        ],
+        "correct": 1,
+        "explanation": "DSC sends digital Mayday with your GPS position instantly.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Red parachute flare visible up to:",
+        "options": [
+          "1 mile",
+          "5 miles",
+          "20 miles",
+          "40 miles"
+        ],
+        "correct": 3,
+        "explanation": "Red parachute flare = visible up to 40 miles at night.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "First step in fire procedure:",
+        "options": [
+          "Close all hatches",
+          "Shout FIRE to alert everyone",
+          "Call Mayday",
+          "Abandon ship"
+        ],
+        "correct": 1,
+        "explanation": "Alert everyone first so they can help react.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "When abandoning ship you should:",
+        "options": [
+          "Jump immediately",
+          "Stay with vessel if possible",
+          "Swim to shore",
+          "Remove lifejacket"
+        ],
+        "correct": 1,
+        "explanation": "Floating boat easier to spot than a person. Stay if possible.",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "VHF Phraseology",
+    "subtitle": "Maritime communication in English",
+    "icon": "\ud83d\udcfb",
+    "color": "#3f51b5",
+    "sections": [
+      {
+        "title": "\ud83c\udd98 Emergency Calls",
+        "content": "**MAYDAY** \u2014 Life-threatening emergency:\n\nMAYDAY \u00d7 3 \u2192 Ship name \u00d7 3 \u2192 Position \u2192 Nature of distress \u2192 Assistance needed \u2192 PAX count \u2192 Description \u2192 OVER\n\nExample:\nMAYDAY MAYDAY MAYDAY\nThis is SEA BREEZE SEA BREEZE SEA BREEZE\nMAYDAY SEA BREEZE\nPosition: 39-52 North, 003-05 East\nTaking on water rapidly\nImmediate assistance required\n4 persons on board\nWhite sailing vessel 12 metres\nOVER\n\n**PAN-PAN** \u2014 Urgency (not life-threatening):\nPAN-PAN \u00d7 3 \u2192 All stations \u00d7 3 \u2192 Ship \u00d7 3 \u2192 Position \u2192 Nature \u2192 Help needed \u2192 OVER\n\n**S\u00c9CURIT\u00c9** \u2014 Safety warning:\nS\u00c9CURIT\u00c9 \u00d7 3 \u2192 All stations \u00d7 3 \u2192 Ship \u00d7 3 \u2192 Warning \u2192 OVER"
+      },
+      {
+        "title": "\u2693 Harbour & Routine Communications",
+        "content": "**Calling another boat:**\n[Name \u00d7 3] \u2192 This is [Your boat \u00d7 3] \u2192 [Short reason] \u2192 OVER\n\n**Arriving at harbour:**\n\"[Harbour name \u00d7 3], this is [Boat \u00d7 3]. Requesting berthing. ETA [time]. Length [X] metres, draft [Y]. Requesting visitor berth. OVER\"\n\n**Departure report:**\n\"[Base/Coastguard name], this is [Boat]. Departing for [destination]. [X] persons aboard. ETD [time]. OVER\"\n\n**Routine check-in:**\n\"[Base], this is [Boat]. Daily check: all systems normal. Position [where]. All crew accounted for. OVER\""
+      },
+      {
+        "title": "\ud83d\udd24 Phonetic Alphabet & Numbers",
+        "content": "**Alphabet:** Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliet, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.\n\n**Numbers:** 0-ZERO, 1-WUN, 2-TOO, 3-TREE, 4-FOW-er, 5-FIFE, 6-SIX, 7-SEV-en, 8-AIT, 9-NIN-er.\n\n**VHF Terms:**\n- OVER = my turn to speak finished, expect reply\n- OUT = conversation over, no reply\n- ROGER = received/understood\n- WILCO = will comply\n- SAY AGAIN = repeat\n- STAND BY = wait/momentarily\n- CORRECTION = I made an error, here is correct info\n- I SAY AGAIN = I will repeat"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "End of transmission expecting reply:",
+        "options": [
+          "FINISH",
+          "OUT",
+          "OVER",
+          "DONE"
+        ],
+        "correct": 2,
+        "explanation": "OVER = I'm finished, expect your reply. OUT=conversation done.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Mayday order starts with:",
+        "options": [
+          "Position",
+          "Ship name",
+          "MAYDAY \u00d7 3",
+          "Nature of distress"
+        ],
+        "correct": 2,
+        "explanation": "MAYDAY \u00d7 3 FIRST, then ship name \u00d7 3.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Number 9 in marine phonetics:",
+        "options": [
+          "Nine",
+          "Nine-er",
+          "Niner",
+          "Ninety"
+        ],
+        "correct": 2,
+        "explanation": "9 = 'Niner' (distinguish from 'five' over static).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Correct Mayday sequence:",
+        "options": [
+          "Position then ship",
+          "Mayday\u00d73\u2192ship\u00d73\u2192position\u2192nature\u2192help\u2192PAX",
+          "S\u00e9curit\u00e9\u2192ship\u2192warning",
+          "OVER\u2192ship\u2192message"
+        ],
+        "correct": 1,
+        "explanation": "MAYDAY\u00d73\u2192Ship\u00d73\u2192Position\u2192Nature\u2192Help\u2192PAX\u2192Description.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How to spell 'POLLN\u00c7A' phonetically?",
+        "options": [
+          "Papa Oscar Lima Lima Quebec Alfa",
+          "Papa Oscar London Quebec Alpha",
+          "Peter Oscar Lima Quebec Alfa",
+          "Papa Oscar Lima Quebec Alfa"
+        ],
+        "correct": 0,
+        "explanation": "P-Papa, O-Oscar, L-Lima, L-Lima, \u00c7=Q(uebec), A-Alfa.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Channel 16 is used for:",
+        "options": [
+          "All conversations",
+          "Distress, safety, initial contact only",
+          "Weather only",
+          "Ordering food"
+        ],
+        "correct": 1,
+        "explanation": "Ch 16 is for Mayday/Pan-Pan/S\u00e9curit\u00e9 and initial contact only.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "'Say Again' means:",
+        "options": [
+          "Repeat your message",
+          "I agree",
+          "Go ahead",
+          "Switch channel"
+        ],
+        "correct": 0,
+        "explanation": "Say Again = please repeat.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "'Loud and Clear' means:",
+        "options": [
+          "You're shouting",
+          "Signal strong and understandable",
+          "Channel busy",
+          "Change channel"
+        ],
+        "correct": 1,
+        "explanation": "Signal received perfectly.",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Day Skipper Final Exam",
+    "subtitle": "Mixed advanced challenge",
+    "icon": "\ud83c\udfc6",
+    "color": "#9c27b0",
+    "sections": [
+      {
+        "title": "\ud83c\udf93 Pre-Exam Checklist",
+        "content": "Before the RYA Day Skipper exam, ensure you know:\n\n\u2705 Navigation \u2014 Plotting bearings, calculating courses, variation/deviation, DR vs EP.\n\u2705 COLREGs \u2014 Priority vessel, crossing, overtaking, lights, signals.\n\u2705 Buoyage \u2014 All IALA Region A marks, lateral, cardinal.\n\u2705 Weather \u2014 Beaufort scale, barometer reading, local winds.\n\u2705 Safety \u2014 MOB, fire, abandon ship, distress signals.\n\u2705 VHF \u2014 Mayday procedure, phonetic alphabet, harbour communications.\n\u2705 Tides \u2014 LAT (Mediterranean), tidal heights (less relevant in Med).\n\u2705 Practical \u2014 Berthing, MOB, pilotage, sail handling, helming."
+      },
+      {
+        "title": "\ud83c\udf0a Exam Day Tips",
+        "content": "- Arrive early, well-rested, well-fed.\n- Bring your own chart tools: parallel rulers, dividers, pencil, eraser.\n- Read questions carefully \u2014 many are trick questions.\n- If stuck, use elimination \u2014 rule out obviously wrong answers first.\n- Double-check calculations.\n- On the practical: keep your cool, communicate clearly with your examiner.\n- For the practical VHF: remember OVER at the end of each transmission.\n- The examiner evaluates your ability to SKIPPER \u2014 show leadership, decision-making, safety awareness."
+      }
+    ],
+    "quiz": [
+      {
+        "question": "You see a red conical buoy. You're entering harbour. Which side do you keep it on?",
+        "options": [
+          "Left",
+          "Right",
+          "Pass over it",
+          "Go around either side"
+        ],
+        "correct": 1,
+        "explanation": "Red conical = starboard hand mark in Region A. 'Red Right Returning' = keep to your right.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In a MOB situation under power, which side do you approach from?",
+        "options": [
+          "Windward",
+          "Leeward (wind pushes you to person)",
+          "From behind",
+          "Directly from above"
+        ],
+        "correct": 1,
+        "explanation": "Approach from leeward so wind pushes the boat TOWARD the person.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Barometer drops 4 hPa in one hour:",
+        "options": [
+          "Improving weather",
+          "Storm imminent",
+          "Normal fluctuation",
+          "Tide effect"
+        ],
+        "correct": 1,
+        "explanation": "Fast fall (>3 hPa/hr) = STORM approaching immediately!",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Course 270\u00b0T, Variation 5\u00b0 E. Magnetic course?",
+        "options": [
+          "275\u00b0M",
+          "265\u00b0M",
+          "270\u00b0M",
+          "260\u00b0M"
+        ],
+        "correct": 1,
+        "explanation": "East is Least (subtract). 270\u00b0T - 5\u00b0E = 265\u00b0M.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Three RED lights vertical at night:",
+        "options": [
+          "NUC",
+          "RAM",
+          "Constrained by draft",
+          "Fishing"
+        ],
+        "correct": 1,
+        "explanation": "RED-WHITE-RED = Restricted in Ability to Manoeuvre.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Pan-Pan is for:",
+        "options": [
+          "Life-threatening emergency",
+          "Urgent but not life-threatening",
+          "Weather only",
+          "Practice"
+        ],
+        "correct": 1,
+        "explanation": "Pan-Pan = urgent situation (engine failure, medical) but no immediate danger to life.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Overtaking another vessel. You see their:",
+        "options": [
+          "Both sidelights (red+green)",
+          "Stern light only (white)",
+          "Masthead light only",
+          "Cardinal mark"
+        ],
+        "correct": 1,
+        "explanation": "From behind: you see the stern light (white) and possibly masthead lights. Not sidelights.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "In the Med, charted depths relative to actual:",
+        "options": [
+          "Less than actual",
+          "More than actual",
+          "Exactly the same",
+          "Randomly different"
+        ],
+        "correct": 0,
+        "explanation": "Med charts use LAT (lowest tide). Actual depth is usually MORE than shown.",
+        "difficulty": "easy"
+      }
+    ]
+  }
+]
